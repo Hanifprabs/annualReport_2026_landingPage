@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Performance Management · Management Analytics 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --teal-dark: #00354d;
+      --blue: #0878b3;
+      --aqua: #5ccfe0;
+      --aqua-light: #dcf3f9;
+      --mint-bg: #dff7f0;
+      --mint-text: #0c6b53;
+      --sky-bg: #e1f2fa;
+      --sky-text: #07597c;
+      --trial-bg: #eef4f8;
+      --trial-text: #3b5d70;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 56px;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(100%, 1380px);
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 55% 130% at 88% 50%, rgba(16, 132, 166, 0.55), transparent 65%),
+        linear-gradient(125deg, #00354e 0%, #004e6b 58%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 53, 78, 0.16);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-date {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b4ecf8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.95rem, 3.8vw, 3.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #d6f4fb;
+      max-width: 66ch;
+    }
+
+    .banner-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: #e4f8fd;
+      white-space: nowrap;
+    }
+
+    /* Section divider label */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-head h2::before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #0b7ea5 0%, #003e5c 100%);
+      display: inline-block;
+    }
+
+    .sec-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e1f4fa;
+      border: 1px solid rgba(0, 91, 124, 0.14);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* SECTION 1: KPI Performance Overview (Sep - Nov 2026) */
+    .overview-top {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    .ov-hero-card {
+      background: linear-gradient(145deg, #ffffff 0%, #eef8fc 100%);
+      border: 1.5px solid rgba(0, 91, 124, 0.12);
+      border-radius: 22px;
+      padding: clamp(20px, 2.4vw, 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(0, 56, 80, 0.06);
+    }
+
+    .ov-badge-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #003b57 0%, #006687 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(0, 56, 80, 0.18);
+    }
+
+    .ov-badge-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(112, 222, 250, 0.2);
+      color: #adf0ff;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .ov-badge-head div {
+      text-align: left;
+      line-height: 1.22;
+    }
+
+    .ov-badge-head strong {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .ov-badge-head small {
+      display: block;
+      font-size: 0.76rem;
+      color: #c2eef9;
+      font-weight: 400;
+    }
+
+    .ov-big-num {
+      font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ov-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .overview-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 0.86fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Trend Line Charts */
+    .trend-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .trend-line {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chart-ready .trend-line {
+      stroke-dashoffset: 0;
+    }
+
+    .trend-area,
+    .trend-points {
+      opacity: 0;
+      transition: opacity 0.65s ease 0.25s;
+    }
+
+    .chart-ready .trend-area,
+    .chart-ready .trend-points {
+      opacity: 1;
+    }
+
+    /* Ringkasan mini list card */
+    .summary-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      flex: 1;
+      align-content: center;
+    }
+
+    .summary-list li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.09);
+      font-size: 0.9rem;
+    }
+
+    .summary-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .sum-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e7f5fb;
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .sum-lbl {
+      font-weight: 600;
+      color: #294c60;
+    }
+
+    .sum-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-val small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* SECTION 2: Highlight Average Pill Banner (HR, Legal, GA & IT*) */
+    .avg-strip {
+      display: grid;
+      grid-template-columns: auto 1px 1fr auto;
+      align-items: center;
+      gap: clamp(18px, 3vw, 38px);
+      background: linear-gradient(95deg, #e7f6fc 0%, #f2fbff 60%, #e0f3fb 100%);
+      border: 1px solid rgba(0, 91, 124, 0.14);
+      border-radius: 26px;
+      overflow: hidden;
+      padding-right: clamp(20px, 3vw, 34px);
+      box-shadow: 0 14px 32px rgba(0, 56, 80, 0.08);
+      animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .avg-strip-lead {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: clamp(20px, 2.6vw, 28px) clamp(26px, 3.4vw, 44px) clamp(20px, 2.6vw, 28px) clamp(22px, 3vw, 34px);
+      background: linear-gradient(125deg, #00354e 0%, #005475 70%, #077498 100%);
+      color: #ffffff;
+      border-radius: 0 42px 42px 0;
+    }
+
+    .avg-target-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(112, 222, 250, 0.16);
+      border: 1.5px solid rgba(173, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      color: #adf0ff;
+      flex: none;
+    }
+
+    .avg-strip-lead span {
+      display: block;
+      font-size: clamp(0.95rem, 1.35vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .avg-strip-lead small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: #bcecf8;
+      font-weight: 400;
+    }
+
+    .avg-divider {
+      width: 1px;
+      height: 60%;
+      min-height: 52px;
+      background: rgba(0, 73, 100, 0.22);
+    }
+
+    .avg-score-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .avg-score-num {
+      font-size: clamp(2.6rem, 4.8vw, 4.1rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .avg-score-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .avg-score-sub b {
+      color: var(--teal);
+    }
+
+    .avg-predicate {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px 12px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid rgba(0, 91, 124, 0.14);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.06);
+    }
+
+    .avg-medal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .avg-predicate small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .avg-predicate strong {
+      display: block;
+      font-size: clamp(1.1rem, 1.5vw, 1.38rem);
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    /* Main 2-column grid (Chart left + Table right) */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(20px, 2.4vw, 28px);
+      box-shadow: 0 12px 28px rgba(0, 56, 80, 0.055);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .panel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #e7f5fb;
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .panel-head h3 {
+      font-size: clamp(1.08rem, 1.45vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .panel-head p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Vertical Bar Chart */
+    .chart-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 250px;
+    }
+
+    .kpi-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .bar-rect {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transform: scaleY(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chart-ready .bar-rect {
+      transform: scaleY(1);
+    }
+
+    .bar-label {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .chart-ready .bar-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 73, 100, 0.11);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 510px;
+    }
+
+    thead th {
+      background: linear-gradient(120deg, #003b57 0%, #005b7c 100%);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 13px 14px;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    thead th:first-child {
+      text-align: left;
+      padding-left: 18px;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 14px 14px;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+      text-align: center;
+      font-size: 0.94rem;
+      color: var(--navy);
+    }
+
+    tbody tr:hover {
+      background: #f6fbfe;
+    }
+
+    tbody th {
+      text-align: left;
+      padding-left: 18px;
+      font-weight: 700;
+    }
+
+    .div-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .div-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #eaf6fb;
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    tbody td.score-col {
+      background: #f1f9fd;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    tfoot th,
+    tfoot td {
+      padding: 14px 14px;
+      background: #e6f4fa;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy);
+      text-align: center;
+      border-top: 2px solid rgba(0, 73, 100, 0.14);
+    }
+
+    tfoot th {
+      text-align: left;
+      padding-left: 18px;
+    }
+
+    tfoot td.score-col {
+      background: #d8eef8;
+      color: var(--navy);
+      font-size: 1.02rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-great {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .pill-good {
+      background: var(--sky-bg);
+      color: var(--sky-text);
+    }
+
+    .pill-trial {
+      background: var(--trial-bg);
+      color: var(--trial-text);
+      border: 1px solid rgba(59, 93, 112, 0.18);
+    }
+
+    .table-note {
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--muted);
+      background: #f4fafd;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .table-note b {
+      color: var(--navy);
+    }
+
+    /* Bottom 3 insight cards */
+    .insights-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+
+    .insight-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 24px rgba(0, 56, 80, 0.045);
+      display: grid;
+      gap: 6px;
+    }
+
+    .insight-card .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--blue);
+    }
+
+    .insight-card strong {
+      font-size: 1.25rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .insight-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1120px) {
+      .overview-row {
+        grid-template-columns: 1fr;
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .avg-strip {
+        grid-template-columns: 1fr;
+        padding: 0 0 22px;
+        gap: 14px;
+        text-align: center;
+      }
+      .avg-strip-lead {
+        border-radius: 0;
+        justify-content: center;
+      }
+      .avg-divider {
+        display: none;
+      }
+      .avg-predicate {
+        justify-self: center;
+      }
+      .insights-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .overview-top {
+        grid-template-columns: 1fr;
+      }
+      .banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .avg-strip-lead {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .bar-rect { transform: scaleY(1) !important; }
+      .bar-label { opacity: 1 !important; transform: none !important; }
+      .trend-line { stroke-dashoffset: 0 !important; }
+      .trend-area, .trend-points { opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" href="./index.html#mgmt-kpi">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Management Analytics
+      </a>
+      <a class="nav-pill next" href="./komposisi-tenaga-kerja.html">
+        Komposisi tenaga kerja
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Unified Hero Banner: Performance Management -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; MANAGEMENT ANALYTICS 2026</div>
+        <h1>Performance Management</h1>
+        <p>Rekap pencapaian KPI seluruh karyawan dan 10 divisi perusahaan (Sep – Nov 2026), serta pencapaian KPI lintas fungsi HR, Legal, GA, dan IT sepanjang tahun 2026.</p>
+      </div>
+      <div class="banner-date">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        Januari – Desember 2026
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 1: KPI PERFORMANCE OVERVIEW (SEP - NOV 2026)              -->
+    <!-- ================================================================ -->
+    <div class="sec-head">
+      <h2>KPI Performance Overview</h2>
+      <span class="sec-pill">Sep – Nov 2026 · 10 Divisi Perusahaan</span>
+    </div>
+
+    <section class="overview-top" aria-label="Rata-rata KPI Person dan KPI Divisi">
+      <article class="ov-hero-card">
+        <div class="ov-badge-head">
+          <span class="ov-badge-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div>
+            <strong>Rata-rata KPI Person</strong>
+            <small>Seluruh Karyawan</small>
+          </div>
+        </div>
+        <div class="ov-big-num" data-count="87.56">87,56%</div>
+        <span class="ov-cat-pill">Kategori: Baik</span>
+      </article>
+
+      <article class="ov-hero-card">
+        <div class="ov-badge-head">
+          <span class="ov-badge-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/><path d="m2 9 10 6 10-6"/></svg>
+          </span>
+          <div>
+            <strong>Rata-rata KPI Divisi</strong>
+            <small>10 Divisi</small>
+          </div>
+        </div>
+        <div class="ov-big-num" data-count="86.18">86,18%</div>
+        <span class="ov-cat-pill">Kategori: Baik</span>
+      </article>
+    </section>
+
+    <section class="overview-row" id="overview-charts" aria-label="Tren pencapaian KPI Person dan Divisi September hingga November 2026">
+      <!-- Tren KPI Person -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V9"/><path d="M18 17v-3"/></svg>
+          </span>
+          <div>
+            <h3>Tren Pencapaian KPI Person</h3>
+            <p>Rata-rata seluruh karyawan (per bulan)</p>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 360 192" class="trend-svg" role="img" aria-label="Tren KPI Person: September 88,45%, Oktober 87,29%, November 86,96%">
+          <defs>
+            <linearGradient id="area-person" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b7ea5" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#0b7ea5" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(0,73,100,0.09)" stroke-width="1">
+            <line x1="50" y1="34" x2="340" y2="34"/>
+            <line x1="50" y1="54" x2="340" y2="54"/>
+            <line x1="50" y1="74" x2="340" y2="74"/>
+            <line x1="50" y1="94" x2="340" y2="94"/>
+            <line x1="50" y1="114" x2="340" y2="114"/>
+            <line x1="50" y1="134" x2="340" y2="134"/>
+          </g>
+          <line x1="50" y1="154" x2="340" y2="154" stroke="rgba(0,73,100,0.28)" stroke-width="1.3"/>
+          <g fill="#5a7282" font-size="10.5" text-anchor="end">
+            <text x="42" y="38">100%</text>
+            <text x="42" y="58">95%</text>
+            <text x="42" y="78">90%</text>
+            <text x="42" y="98">85%</text>
+            <text x="42" y="118">80%</text>
+            <text x="42" y="138">75%</text>
+            <text x="42" y="158">70%</text>
+          </g>
+          <path class="trend-area" d="M92 80.2 L196 84.8 L300 86.2 L300 154 L92 154 Z" fill="url(#area-person)"/>
+          <polyline class="trend-line" pathLength="100" points="92,80.2 196,84.8 300,86.2" fill="none" stroke="#005b7c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="trend-points">
+            <circle cx="92" cy="80.2" r="5" fill="#ffffff" stroke="#005b7c" stroke-width="2.6"/>
+            <rect x="64" y="48" width="56" height="21" rx="7" fill="#e1f4fa"/>
+            <text x="92" y="62.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#003e5c">88,45%</text>
+
+            <circle cx="196" cy="84.8" r="5" fill="#ffffff" stroke="#005b7c" stroke-width="2.6"/>
+            <rect x="168" y="53" width="56" height="21" rx="7" fill="#e1f4fa"/>
+            <text x="196" y="67.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#003e5c">87,29%</text>
+
+            <circle cx="300" cy="86.2" r="5" fill="#ffffff" stroke="#005b7c" stroke-width="2.6"/>
+            <rect x="272" y="54" width="56" height="21" rx="7" fill="#e1f4fa"/>
+            <text x="300" y="68.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#003e5c">86,96%</text>
+          </g>
+          <g fill="#003e5c" font-size="11.5" font-weight="600" text-anchor="middle">
+            <text x="92" y="177">September</text>
+            <text x="196" y="177">Oktober</text>
+            <text x="300" y="177">November</text>
+          </g>
+        </svg>
+      </article>
+
+      <!-- Tren KPI Divisi -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/><path d="m2 9 10 6 10-6"/></svg>
+          </span>
+          <div>
+            <h3>Tren Pencapaian KPI Divisi</h3>
+            <p>Rata-rata 10 divisi (per bulan)</p>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 360 192" class="trend-svg" role="img" aria-label="Tren KPI Divisi: September 87,82%, Oktober 86,76%, November 84,95%">
+          <defs>
+            <linearGradient id="area-divisi" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3097be" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#3097be" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(0,73,100,0.09)" stroke-width="1">
+            <line x1="50" y1="34" x2="340" y2="34"/>
+            <line x1="50" y1="54" x2="340" y2="54"/>
+            <line x1="50" y1="74" x2="340" y2="74"/>
+            <line x1="50" y1="94" x2="340" y2="94"/>
+            <line x1="50" y1="114" x2="340" y2="114"/>
+            <line x1="50" y1="134" x2="340" y2="134"/>
+          </g>
+          <line x1="50" y1="154" x2="340" y2="154" stroke="rgba(0,73,100,0.28)" stroke-width="1.3"/>
+          <g fill="#5a7282" font-size="10.5" text-anchor="end">
+            <text x="42" y="38">100%</text>
+            <text x="42" y="58">95%</text>
+            <text x="42" y="78">90%</text>
+            <text x="42" y="98">85%</text>
+            <text x="42" y="118">80%</text>
+            <text x="42" y="138">75%</text>
+            <text x="42" y="158">70%</text>
+          </g>
+          <path class="trend-area" d="M92 82.7 L196 87.0 L300 94.2 L300 154 L92 154 Z" fill="url(#area-divisi)"/>
+          <polyline class="trend-line" pathLength="100" points="92,82.7 196,87.0 300,94.2" fill="none" stroke="#0878b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="trend-points">
+            <circle cx="92" cy="82.7" r="5" fill="#ffffff" stroke="#0878b3" stroke-width="2.6"/>
+            <rect x="64" y="50" width="56" height="21" rx="7" fill="#e1f4fa"/>
+            <text x="92" y="64.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#003e5c">87,82%</text>
+
+            <circle cx="196" cy="87.0" r="5" fill="#ffffff" stroke="#0878b3" stroke-width="2.6"/>
+            <rect x="168" y="55" width="56" height="21" rx="7" fill="#e1f4fa"/>
+            <text x="196" y="69.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#003e5c">86,76%</text>
+
+            <circle cx="300" cy="94.2" r="5" fill="#ffffff" stroke="#0878b3" stroke-width="2.6"/>
+            <rect x="272" y="62" width="56" height="21" rx="7" fill="#e1f4fa"/>
+            <text x="300" y="76.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#003e5c">84,95%</text>
+          </g>
+          <g fill="#003e5c" font-size="11.5" font-weight="600" text-anchor="middle">
+            <text x="92" y="177">September</text>
+            <text x="196" y="177">Oktober</text>
+            <text x="300" y="177">November</text>
+          </g>
+        </svg>
+      </article>
+
+      <!-- Ringkasan -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+          </span>
+          <div>
+            <h3>Ringkasan</h3>
+            <p>Cakupan penilaian KPI</p>
+          </div>
+        </div>
+
+        <ul class="summary-list">
+          <li>
+            <span class="sum-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="sum-lbl">Total Penilaian</span>
+            <span class="sum-val">90<small>data karyawan</small></span>
+          </li>
+          <li>
+            <span class="sum-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/><path d="m2 9 10 6 10-6"/></svg>
+            </span>
+            <span class="sum-lbl">Total Divisi</span>
+            <span class="sum-val">10<small>divisi</small></span>
+          </li>
+          <li>
+            <span class="sum-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </span>
+            <span class="sum-lbl">Periode</span>
+            <span class="sum-val">Sep – Nov<small>2026</small></span>
+          </li>
+          <li>
+            <span class="sum-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </span>
+            <span class="sum-lbl">Predikat Umum</span>
+            <span class="pill pill-good">Baik</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 2: PENCAPAIAN KPI LINTAS FUNGSI (HR, LEGAL, GA & IT*)     -->
+    <!-- ================================================================ -->
+    <div class="sec-head" style="margin-top: 12px;">
+      <h2>Pencapaian KPI Lintas Fungsi (HR, Legal, GA &amp; IT*)</h2>
+      <span class="sec-pill">Tahunan 2026 · 70% Kinerja &amp; 30% Admin</span>
+    </div>
+
+    <section class="avg-strip" aria-label="Rata-rata pencapaian KPI termasuk divisi IT">
+      <div class="avg-strip-lead">
+        <div class="avg-target-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div>
+          <span>Rata-rata Pencapaian KPI<br/>HR, Legal, GA &amp; IT*</span>
+          <small>Bobot 70% Kinerja · 30% Administrasi</small>
+        </div>
+      </div>
+
+      <div class="avg-divider" aria-hidden="true"></div>
+
+      <div class="avg-score-block">
+        <div class="avg-score-num" data-count="91.69">91,69%</div>
+        <div class="avg-score-sub">Rata-rata 4 divisi (termasuk IT*) &nbsp;·&nbsp; Tanpa IT: <b>93,92%</b></div>
+      </div>
+
+      <div class="avg-predicate">
+        <div class="avg-medal" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div>
+          <small>Predikat</small>
+          <strong>Sangat Baik</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel" id="chart-panel">
+        <div class="panel-head">
+          <span class="panel-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V9"/><path d="M18 17v-3"/></svg>
+          </span>
+          <div>
+            <h3>Perbandingan Nilai KPI per Divisi</h3>
+            <p>Skala sumbu 50% – 100% (nilai akhir tahunan)</p>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg viewBox="0 0 480 285" class="kpi-svg" role="img" aria-label="Grafik perbandingan nilai KPI: HR 97,17%, Legal 95,13%, GA 89,46%, dan IT 85%">
+            <defs>
+              <linearGradient id="bar-hr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#005b7c"/>
+                <stop offset="100%" stop-color="#00354e"/>
+              </linearGradient>
+              <linearGradient id="bar-legal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0e8eb2"/>
+                <stop offset="100%" stop-color="#086d96"/>
+              </linearGradient>
+              <linearGradient id="bar-ga" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4bc4de"/>
+                <stop offset="100%" stop-color="#219ebc"/>
+              </linearGradient>
+              <linearGradient id="bar-it" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9fe4f3"/>
+                <stop offset="100%" stop-color="#6ccbe2"/>
+              </linearGradient>
+            </defs>
+
+            <g stroke="rgba(0,73,100,0.09)" stroke-width="1">
+              <line x1="56" y1="30" x2="462" y2="30"/>
+              <line x1="56" y1="72" x2="462" y2="72"/>
+              <line x1="56" y1="114" x2="462" y2="114"/>
+              <line x1="56" y1="156" x2="462" y2="156"/>
+              <line x1="56" y1="198" x2="462" y2="198"/>
+            </g>
+            <line x1="56" y1="64.9" x2="462" y2="64.9" stroke="#0878b3" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.7"/>
+            <text x="462" y="59" text-anchor="end" font-size="9.5" font-weight="700" fill="#0878b3">Rata-rata 91,69%</text>
+            <line x1="56" y1="240" x2="462" y2="240" stroke="rgba(0,73,100,0.28)" stroke-width="1.4"/>
+
+            <g fill="#5a7282" font-size="11.5" text-anchor="end">
+              <text x="46" y="34">100%</text>
+              <text x="46" y="76">90%</text>
+              <text x="46" y="118">80%</text>
+              <text x="46" y="160">70%</text>
+              <text x="46" y="202">60%</text>
+              <text x="46" y="244">50%</text>
+            </g>
+
+            <rect class="bar-rect" x="80" y="41.9" width="68" height="198.1" rx="9" fill="url(#bar-hr)" style="transition-delay:0.06s"/>
+            <text class="bar-label" x="114" y="31" text-anchor="middle" font-size="13.5" font-weight="700" fill="#003e5c" style="transition-delay:0.25s">97,17%</text>
+            <text x="114" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#003e5c">HR</text>
+
+            <rect class="bar-rect" x="176" y="50.5" width="68" height="189.5" rx="9" fill="url(#bar-legal)" style="transition-delay:0.14s"/>
+            <text class="bar-label" x="210" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#003e5c" style="transition-delay:0.32s">95,13%</text>
+            <text x="210" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#003e5c">Legal</text>
+
+            <rect class="bar-rect" x="272" y="74.3" width="68" height="165.7" rx="9" fill="url(#bar-ga)" style="transition-delay:0.22s"/>
+            <text class="bar-label" x="306" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#003e5c" style="transition-delay:0.39s">89,46%</text>
+            <text x="306" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#003e5c">GA</text>
+
+            <rect class="bar-rect" x="368" y="93.0" width="68" height="147.0" rx="9" fill="url(#bar-it)" style="transition-delay:0.30s"/>
+            <text class="bar-label" x="402" y="83" text-anchor="middle" font-size="13.5" font-weight="700" fill="#003e5c" style="transition-delay:0.46s">85,00%</text>
+            <text x="402" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#003e5c">IT*</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/><path d="m2 9 10 6 10-6"/></svg>
+          </span>
+          <div>
+            <h3>Rekapitulasi Nilai KPI</h3>
+            <p>Rincian komponen Kinerja (70%) dan Administrasi (30%) per divisi</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="Tabel rekapitulasi nilai KPI HR, Legal, GA, dan IT">
+            <thead>
+              <tr>
+                <th>Divisi</th>
+                <th>Kinerja<br/>(70%)</th>
+                <th>Administrasi<br/>(30%)</th>
+                <th>Nilai Akhir</th>
+                <th>Predikat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="div-cell">
+                    <span class="div-ico" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    HR
+                  </span>
+                </th>
+                <td>96,67%</td>
+                <td>98,34%</td>
+                <td class="score-col">97,17%</td>
+                <td><span class="pill pill-great">Sangat Baik</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="div-cell">
+                    <span class="div-ico" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg>
+                    </span>
+                    Legal
+                  </span>
+                </th>
+                <td>93,75%</td>
+                <td>98,34%</td>
+                <td class="score-col">95,13%</td>
+                <td><span class="pill pill-great">Sangat Baik</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="div-cell">
+                    <span class="div-ico" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                    </span>
+                    GA
+                  </span>
+                </th>
+                <td>85,77%</td>
+                <td>98,05%</td>
+                <td class="score-col">89,46%</td>
+                <td><span class="pill pill-good">Baik</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="div-cell">
+                    <span class="div-ico" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                    </span>
+                    IT*
+                  </span>
+                </th>
+                <td>85,00%</td>
+                <td>85,00%</td>
+                <td class="score-col">85,00%</td>
+                <td><span class="pill pill-trial">Trial &amp; Error</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Rata-rata 4 Divisi</th>
+                <td>90,30%</td>
+                <td>94,93%</td>
+                <td class="score-col">91,69%</td>
+                <td><span class="pill pill-great">Sangat Baik</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p class="table-note">
+          <b>Catatan perhitungan:</b> Nilai akhir tiap divisi dihitung dari <b>70% Kinerja + 30% Administrasi</b>.
+          Rata-rata 4 divisi (termasuk IT): <b>91,69%</b> (Kinerja 90,30% · Administrasi 94,93%).
+          Sebagai pembanding, rata-rata 3 fungsi utama tanpa IT adalah <b>93,92%</b>.
+          *Seluruh komponen KPI divisi IT bernilai 85% karena posisi baru dibentuk dan masih pada tahap penyesuaian (<i>trial &amp; error</i>).
+        </p>
+      </article>
+    </section>
+
+    <section class="insights-row" aria-label="Ringkasan insight KPI 2026">
+      <article class="insight-card">
+        <span class="tag">Pencapaian Tertinggi</span>
+        <strong>HR · 97,17%</strong>
+        <p>Menempati peringkat teratas lintas fungsi dengan predikat <b>Sangat Baik</b>, didukung nilai administrasi 98,34% (setara Legal).</p>
+      </article>
+      <article class="insight-card">
+        <span class="tag">Dampak Inklusi Divisi IT</span>
+        <strong>93,92% → 91,69%</strong>
+        <p>Saat divisi IT (85% masa uji coba) ikut dirata-ratakan, skor kolektif tetap berada di predikat <b>Sangat Baik</b> (selisih −2,23 poin).</p>
+      </article>
+      <article class="insight-card">
+        <span class="tag">Fokus Penguatan 2027</span>
+        <strong>Finalisasi KPI IT &amp; GA</strong>
+        <p>Menetapkan indikator kinerja definitif untuk divisi IT pasca tahap <i>trial &amp; error</i> serta mendorong peningkatan skor kinerja GA.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const ovCharts = document.getElementById('overview-charts');
+      const barPanel = document.getElementById('chart-panel');
+      const counters = document.querySelectorAll('[data-count]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce) {
+        ovCharts?.classList.add('chart-ready');
+        barPanel?.classList.add('chart-ready');
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ovCharts?.classList.add('chart-ready');
+          barPanel?.classList.add('chart-ready');
+        });
+      });
+
+      counters.forEach((el) => {
+        const target = parseFloat(el.getAttribute('data-count'));
+        if (isNaN(target)) return;
+        const dur = 950;
+        const start = performance.now();
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = (target * eased).toFixed(2).replace('.', ',') + '%';
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+</body>
+</html>

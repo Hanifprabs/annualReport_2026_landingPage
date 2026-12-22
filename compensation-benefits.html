@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compensation &amp; Benefits · HR 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --teal-dark: #00354d;
+      --blue: #0878b3;
+      --aqua: #5ccfe0;
+      --mint-bg: #dff7f0;
+      --mint-text: #0c6b53;
+      --sky-bg: #e1f4fa;
+      --sky-text: #07597c;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 52px;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(100%, 1400px);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3vw, 36px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 55% 130% at 88% 50%, rgba(16, 132, 166, 0.55), transparent 65%),
+        linear-gradient(125deg, #00354e 0%, #004e6b 58%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 53, 78, 0.16);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-date {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b4ecf8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.9rem, 3.6vw, 3.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #d6f4fb;
+      max-width: 64ch;
+    }
+
+    .banner-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: #e4f8fd;
+      white-space: nowrap;
+    }
+
+    /* C&B Overview Strip (5 metrics matching Photo 2) */
+    .cb-overview {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 56, 80, 0.06);
+      animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    .cb-ov-head {
+      background: linear-gradient(135deg, #00354e 0%, #005b7c 100%);
+      color: #ffffff;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      min-width: 148px;
+    }
+
+    .cb-ov-head svg {
+      color: #adf0ff;
+    }
+
+    .cb-ov-head strong {
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .cb-ov-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .cb-stat {
+      padding: 18px 14px;
+      border-left: 1px solid rgba(0, 73, 100, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .cb-stat:first-child {
+      border-left: 0;
+    }
+
+    .cb-stat-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.25;
+    }
+
+    .cb-stat-lbl svg {
+      flex: none;
+      color: var(--blue);
+    }
+
+    .cb-stat strong {
+      font-size: clamp(1.18rem, 1.6vw, 1.48rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .cb-stat small {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* 3-column card rows */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 28px rgba(0, 56, 80, 0.055);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: riseIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .panel-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #e1f4fa;
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .panel-head h2 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+    }
+
+    .panel-head p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Donut chart (Komposisi Tunjangan) */
+    .donut-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex: none;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-seg {
+      transition: stroke-dasharray 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center small {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .donut-center strong {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .legend-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .legend-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.81rem;
+      color: #26485c;
+    }
+
+    .legend-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-lbl i {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex: none;
+    }
+
+    .legend-list b {
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Horizontal bars (Rincian Nominal Tunjangan) */
+    .bar-list {
+      display: grid;
+      gap: 13px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .bar-item {
+      display: grid;
+      gap: 5px;
+    }
+
+    .bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .bar-meta span {
+      font-weight: 600;
+      color: #26485c;
+    }
+
+    .bar-meta b {
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e7f4f9;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Table (Struktur Kompensasi) */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 73, 100, 0.09);
+      font-size: 0.82rem;
+    }
+
+    .comp-table thead th {
+      background: #e5f4fa;
+      color: var(--navy);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    .comp-table tbody td {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(0, 73, 100, 0.07);
+      color: #26485c;
+      vertical-align: top;
+    }
+
+    .comp-table tbody td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Program Benefit & Kepatuhan Payroll lists */
+    .status-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      flex: 1;
+    }
+
+    .status-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.075);
+      font-size: 0.84rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .status-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .st-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.3;
+    }
+
+    .st-lbl small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .st-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #e6f5fa;
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-active {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .pill-sched {
+      background: var(--sky-bg);
+      color: var(--sky-text);
+    }
+
+    .pill-dash {
+      background: #f0f5f8;
+      color: var(--muted);
+    }
+
+    /* Realisasi Insentif Card */
+    .insentif-box {
+      display: grid;
+      gap: 12px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .ins-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #f3fafd 0%, #e7f5fa 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+    }
+
+    .ins-row.highlight {
+      background: linear-gradient(125deg, #003e5c 0%, #076c8b 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .ins-row small {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .ins-row.highlight small {
+      color: #bfeaf6;
+    }
+
+    .ins-row strong {
+      font-size: clamp(1.06rem, 1.45vw, 1.28rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .note-box {
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--muted);
+      background: #f4fafd;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .note-box b {
+      color: var(--navy);
+    }
+
+    @media (max-width: 1160px) {
+      .cb-overview {
+        grid-template-columns: 1fr;
+      }
+      .cb-ov-head {
+        flex-direction: row;
+        padding: 14px 20px;
+      }
+      .cb-ov-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .cb-stat:nth-child(4),
+      .cb-stat:nth-child(5),
+      .cb-stat:nth-child(6) {
+        border-top: 1px solid rgba(0, 73, 100, 0.08);
+      }
+      .cb-stat:nth-child(4) {
+        border-left: 0;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cb-ov-grid {
+        grid-template-columns: 1fr;
+      }
+      .cb-stat {
+        border-left: 0 !important;
+        border-top: 1px solid rgba(0, 73, 100, 0.08);
+      }
+      .cb-stat:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" href="./index.html#proyek-hr-q6-cb">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Sorotan HR
+      </a>
+      <a class="nav-pill next" href="./index.html#proyek-hr-q6">
+        Ketercapaian KPI
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; HR 2026</div>
+        <h1>Compensation &amp; Benefits</h1>
+        <p>Pengelolaan kompensasi, insentif, tunjangan, dan benefit karyawan yang adil, kompetitif, dan sesuai regulasi.</p>
+      </div>
+      <div class="banner-date">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        Januari – Desember 2026
+      </div>
+    </header>
+
+    <!-- C&B Overview Strip (5 metrics) -->
+    <section class="cb-overview" aria-label="Ringkasan Compensation & Benefits 2026">
+      <div class="cb-ov-head">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <strong>C&amp;B<br/>Overview</strong>
+      </div>
+
+      <div class="cb-ov-grid">
+        <div class="cb-stat">
+          <span class="cb-stat-lbl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            Total Rata-Rata Beban Gaji
+          </span>
+          <strong>Rp 119.810.111</strong>
+          <small>Beban gaji 2026</small>
+        </div>
+
+        <div class="cb-stat">
+          <span class="cb-stat-lbl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Total Rata-Rata Insentif
+          </span>
+          <strong>Rp 93.355.126,09</strong>
+          <small>Realisasi insentif 2026</small>
+        </div>
+
+        <div class="cb-stat">
+          <span class="cb-stat-lbl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Total Employees
+          </span>
+          <strong>42 orang</strong>
+          <small>Karyawan aktif (Des 2026)</small>
+        </div>
+
+        <div class="cb-stat">
+          <span class="cb-stat-lbl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>
+            Total Tunjangan
+          </span>
+          <strong>Rp 198.958.269</strong>
+          <small>4 kategori tunjangan</small>
+        </div>
+
+        <div class="cb-stat">
+          <span class="cb-stat-lbl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V9"/><path d="M18 17v-3"/></svg>
+            Rata-rata Beban / Karyawan
+          </span>
+          <strong>Rp 2.852.622</strong>
+          <small>Beban gaji ÷ 42 karyawan aktif</small>
+        </div>
+
+        <div class="cb-stat">
+          <span class="cb-stat-lbl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            Total Anggaran Training
+          </span>
+          <strong>Rp 178.698.885</strong>
+          <small>Anggaran training 2026</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Komposisi Tunjangan, Rincian Nominal Tunjangan, Struktur Kompensasi -->
+    <section class="grid-3" aria-label="Komposisi tunjangan dan struktur kompensasi">
+      <!-- Komposisi Tunjangan (Donut) -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>
+          </span>
+          <div>
+            <h2>Komposisi Tunjangan</h2>
+            <p>Proporsi dari total Rp 198.958.269</p>
+          </div>
+        </div>
+
+        <div class="donut-row">
+          <div class="donut-box">
+            <svg viewBox="0 0 120 120" class="donut-svg" role="img" aria-label="Komposisi tunjangan: Kerajinan 52,61%, Jabatan 25,72%, Transportasi 11,33%, Istri 10,34%">
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#e8f5fa" stroke-width="18"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#003e5c" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="0" data-seg="52.61"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#0b7ea5" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="-52.61" data-seg="25.72"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#42bdd6" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="-78.33" data-seg="11.33"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#9be4f3" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="-89.66" data-seg="10.34"></circle>
+            </svg>
+            <div class="donut-center">
+              <small>Total</small>
+              <strong>Rp 199 Jt</strong>
+            </div>
+          </div>
+
+          <ul class="legend-list">
+            <li><span class="legend-lbl"><i style="background:#003e5c"></i>Kerajinan</span><b>52,61%</b></li>
+            <li><span class="legend-lbl"><i style="background:#0b7ea5"></i>Jabatan</span><b>25,72%</b></li>
+            <li><span class="legend-lbl"><i style="background:#42bdd6"></i>Transportasi</span><b>11,33%</b></li>
+            <li><span class="legend-lbl"><i style="background:#9be4f3"></i>Istri</span><b>10,34%</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Rincian Nominal Tunjangan (Horizontal Bars) -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V9"/><path d="M18 17v-3"/></svg>
+          </span>
+          <div>
+            <h2>Rincian Tunjangan 2026</h2>
+            <p>Nominal tiap komponen tunjangan</p>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-meta"><span>Tunjangan Kerajinan</span><b>Rp 104.677.271</b></div>
+            <div class="bar-track"><div class="bar-fill" data-width="100%" style="background:linear-gradient(90deg,#003e5c,#0b7ea5)"></div></div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-meta"><span>Tunjangan Jabatan</span><b>Rp 51.163.636</b></div>
+            <div class="bar-track"><div class="bar-fill" data-width="48.88%" style="background:linear-gradient(90deg,#0b7ea5,#3097be)"></div></div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-meta"><span>Tunjangan Transportasi</span><b>Rp 22.536.362</b></div>
+            <div class="bar-track"><div class="bar-fill" data-width="21.53%" style="background:linear-gradient(90deg,#3097be,#5ccfe0)"></div></div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-meta"><span>Tunjangan Istri</span><b>Rp 20.581.000</b></div>
+            <div class="bar-track"><div class="bar-fill" data-width="19.66%" style="background:linear-gradient(90deg,#5ccfe0,#9be4f3)"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Struktur Kompensasi -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/><path d="m2 9 10 6 10-6"/></svg>
+          </span>
+          <div>
+            <h2>Struktur Kompensasi</h2>
+            <p>Komponen remunerasi karyawan</p>
+          </div>
+        </div>
+
+        <table class="comp-table" aria-label="Struktur komponen kompensasi">
+          <thead>
+            <tr>
+              <th>Komponen</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gaji Pokok</td>
+              <td>Sesuai level &amp; jabatan</td>
+            </tr>
+            <tr>
+              <td>Tunjangan Tetap</td>
+              <td>Jabatan, transportasi, istri, dll.</td>
+            </tr>
+            <tr>
+              <td>Tunjangan Tidak Tetap</td>
+              <td>Kerajinan, lembur, dinas, dll.</td>
+            </tr>
+            <tr>
+              <td>Insentif / Bonus</td>
+              <td>Berdasarkan pencapaian (KPI)</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- Row 3: Program Benefit, Realisasi Insentif, Kepatuhan Payroll -->
+    <section class="grid-3" aria-label="Program benefit, realisasi insentif, dan kepatuhan payroll">
+      <!-- Program Benefit -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+          </span>
+          <div>
+            <h2>Program Benefit</h2>
+            <p>Status fasilitas karyawan 2026</p>
+          </div>
+        </div>
+
+        <ul class="status-list">
+          <li>
+            <span class="st-lbl">BPJS Kesehatan</span>
+            <span class="pill pill-active">Aktif</span>
+          </li>
+          <li>
+            <span class="st-lbl">BPJS Ketenagakerjaan</span>
+            <span class="pill pill-active">Aktif</span>
+          </li>
+          <li>
+            <span class="st-lbl">Asuransi Tambahan</span>
+            <span class="pill pill-active">Aktif</span>
+          </li>
+          <li>
+            <span class="st-lbl">Medical Check Up (MCU)</span>
+            <span class="pill pill-sched">Sesuai Jadwal</span>
+          </li>
+          <li>
+            <span class="st-lbl">Benefit Lainnya<small>Cuti, tunjangan khusus, dll.</small></span>
+            <span class="pill pill-dash">—</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Realisasi Insentif, Beban Gaji & Anggaran Training -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </span>
+          <div>
+            <h2>Realisasi Insentif, Gaji &amp; Training</h2>
+            <p>Ringkasan rata-rata &amp; anggaran tahun 2026</p>
+          </div>
+        </div>
+
+        <div class="insentif-box">
+          <div class="ins-row highlight">
+            <div>
+              <small>Total Rata-Rata Beban Gaji 2026</small>
+              <strong>Rp 119.810.111</strong>
+            </div>
+          </div>
+
+          <div class="ins-row">
+            <div>
+              <small>Total Rata-Rata Insentif 2026</small>
+              <strong>Rp 93.355.126,09</strong>
+            </div>
+          </div>
+
+          <div class="ins-row">
+            <div>
+              <small>Total Anggaran Training 2026</small>
+              <strong>Rp 178.698.885</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kepatuhan Payroll -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-ico" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h2>Kepatuhan Payroll</h2>
+            <p>Pemenuhan kewajiban regulasi</p>
+          </div>
+        </div>
+
+        <ul class="status-list">
+          <li>
+            <span class="st-lbl">
+              <span class="st-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              PPh 21
+            </span>
+            <span class="pill pill-active">✓ Sesuai</span>
+          </li>
+          <li>
+            <span class="st-lbl">
+              <span class="st-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              BPJS Kesehatan
+            </span>
+            <span class="pill pill-active">✓ Sesuai</span>
+          </li>
+          <li>
+            <span class="st-lbl">
+              <span class="st-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              BPJS Ketenagakerjaan
+            </span>
+            <span class="pill pill-active">✓ Sesuai</span>
+          </li>
+        </ul>
+
+        <p class="note-box">
+          <b>Catatan data:</b> Seluruh angka beban gaji, insentif, tunjangan, dan anggaran training mengacu pada rekap HR 2026. Kolom bertanda <b>—</b> masih menunggu pembaruan data lanjutan.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const fills = document.querySelectorAll('.bar-fill[data-width]');
+      const segs = document.querySelectorAll('.donut-seg[data-seg]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function apply() {
+        fills.forEach((el) => { el.style.width = el.getAttribute('data-width'); });
+        segs.forEach((el) => { el.setAttribute('stroke-dasharray', el.getAttribute('data-seg') + ' 100'); });
+      }
+
+      if (reduce) {
+        apply();
+      } else {
+        requestAnimationFrame(() => { requestAnimationFrame(apply); });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Portal Publik &amp; Admin · IT 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --blue: #0878b3;
+      --aqua: #70defa;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 48px;
+      line-height: 1.48;
+    }
+
+    .page {
+      width: min(100%, 1400px);
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+
+    .nav-pill.primary {
+      background: #004964;
+      border-color: #004964;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-pill.primary:hover {
+      background: #076c8b;
+      border-color: #076c8b;
+      transform: translateY(-2px);
+    }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3vw, 34px) clamp(24px, 3.4vw, 42px);
+      background:
+        radial-gradient(ellipse 60% 140% at 90% 45%, rgba(16, 146, 184, 0.42), transparent 65%),
+        linear-gradient(125deg, #002337 0%, #003b57 58%, #045b79 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 36px rgba(0, 35, 55, 0.22);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-cta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9be7fb;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: #d4f1f9;
+      max-width: 60ch;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: #70defa;
+      color: #002337;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(112, 222, 250, 0.32);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: #a9efff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(112, 222, 250, 0.44);
+    }
+
+    /* 2-column showcase: Public + Super Admin */
+    .duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .view-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 56, 80, 0.065);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .view-card:nth-child(2) { animation-delay: 0.1s; }
+
+    .view-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 42px rgba(0, 56, 80, 0.11);
+    }
+
+    .shot-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 8.3;
+      border: 0;
+      padding: 0;
+      background: #eaf5fa;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+    }
+
+    .shot-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .shot-btn:hover img {
+      transform: scale(1.03);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 35, 55, 0.8);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .shot-btn:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .view-body {
+      padding: 20px 22px 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .view-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .view-body h2 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.22;
+    }
+
+    .points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #24475a;
+      line-height: 1.45;
+    }
+
+    .dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #e1f4fa;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-top: 2px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 22, 36, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-inner {
+      max-width: min(96vw, 1400px);
+      max-height: 90svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-inner img {
+      max-width: 100%;
+      max-height: 82svh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #ffffff;
+    }
+
+    .lb-cap {
+      color: #e4f8fd;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 44, 68, 0.78);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .lb-close:hover {
+      background: #0b7ea5;
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 980px) {
+      .duo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" href="./pengembangan-sistem.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Pengembangan Sistem
+      </a>
+      <a class="nav-pill primary" href="https://medevis-web.vercel.app/#/" target="_blank" rel="noopener noreferrer">
+        Kunjungi Web Publik
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; IT 2026 &nbsp;·&nbsp; SISTEM 01 / 03</div>
+        <h1>Website Portal Publik &amp; Admin</h1>
+        <p>Tampilan website publik perusahaan dan dashboard administrator terpadu untuk pengelolaan produk, katalog, konten, serta <i>inquiry</i> pelanggan.</p>
+      </div>
+      <div class="banner-cta">
+        <a class="cta-btn" href="https://medevis-web.vercel.app/#/" target="_blank" rel="noopener noreferrer">
+          Buka Web Publik (Vercel)
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2-column showcase: Public + Admin -->
+    <section class="duo-grid" aria-label="Tampilan website publik dan dashboard admin">
+      <!-- Public View -->
+      <article class="view-card">
+        <button type="button" class="shot-btn" data-full="./assets/sistem-web-portal.webp" data-caption="Website Publik MEDEVIS — medevis-web.vercel.app/#/">
+          <img src="./assets/sistem-web-portal.webp" alt="Tampilan Website Publik MEDEVIS" loading="eager" />
+          <span class="zoom-hint">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+            Perbesar
+          </span>
+        </button>
+        <div class="view-body">
+          <span class="view-tag">01 · Tampilan Publik</span>
+          <h2>Website Perusahaan MEDEVIS</h2>
+          <ul class="points">
+            <li>
+              <span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>Identitas visual baru dengan navigasi produk, katalog, berita, karier &amp; kontak.</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>Akses cepat permintaan penawaran medis, konsultasi marketing &amp; E-Katalog LKPP.</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>Mendukung dua bahasa (ID / EN) dan sudah di-deploy di Vercel.</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Admin Dashboard View -->
+      <article class="view-card">
+        <button type="button" class="shot-btn" data-full="./assets/sistem-web-admin.webp" data-caption="Dashboard Super Admin — Portal Administrator MEDEVIS">
+          <img src="./assets/sistem-web-admin.webp" alt="Tampilan Dashboard Super Admin MEDEVIS" loading="eager" />
+          <span class="zoom-hint">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+            Perbesar
+          </span>
+        </button>
+        <div class="view-body">
+          <span class="view-tag">02 · Dashboard Admin</span>
+          <h2>Portal Super Administrator</h2>
+          <ul class="points">
+            <li>
+              <span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>Kelola produk, kategori, sub-kategori, filter &amp; e-katalog PDF dalam satu portal.</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>Kelola berita, distributor resmi, merek prinsipal, legalitas &amp; lisensi.</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>Pantau kotak masuk <i>inquiry</i> pelanggan, komentar artikel &amp; peringatan dokumen.</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar sistem">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Tutup pratinjau">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap" class="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbClose = document.getElementById('lb-close');
+
+      function closeLb() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      document.querySelectorAll('.shot-btn[data-full]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.getAttribute('data-full');
+          lbImg.alt = btn.getAttribute('data-caption') || '';
+          lbCap.textContent = btn.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+        });
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+      });
+    })();
+  </script>
+</body>
+</html>

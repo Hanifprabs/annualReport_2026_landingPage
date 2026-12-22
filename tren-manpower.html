@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tren Manpower · Management Analytics 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --teal-dark: #00354d;
+      --aqua: #5ccfe0;
+      --aqua-light: #dcf3f9;
+      --green-bg: #dff7f0;
+      --green-text: #0c6b53;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 52px;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(100%, 1380px);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 55% 130% at 88% 50%, rgba(16, 132, 166, 0.55), transparent 65%),
+        linear-gradient(125deg, #00354e 0%, #004e6b 58%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 53, 78, 0.16);
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-date {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b4ecf8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #d6f4fb;
+      max-width: 62ch;
+    }
+
+    .banner-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: #e4f8fd;
+      white-space: nowrap;
+    }
+
+    /* Row 1: 4 KPI Summary Cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(145deg, #f8fdff 0%, #eef8fc 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 18px;
+      padding: clamp(18px, 2vw, 24px);
+      box-shadow: 0 10px 26px rgba(0, 56, 80, 0.05);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .kpi-card.accent {
+      background: linear-gradient(145deg, #f0fbf8 0%, #e0f5ef 100%);
+      border-color: rgba(12, 107, 83, 0.18);
+    }
+
+    .kpi-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .kpi-card.accent .kpi-label {
+      color: var(--green-text);
+    }
+
+    .icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #dff3f9;
+      color: var(--teal);
+      flex: none;
+    }
+
+    .kpi-card.accent .icon-badge {
+      background: #c8efe4;
+      color: var(--green-text);
+    }
+
+    .kpi-val {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-val strong {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .kpi-card.accent .kpi-val strong {
+      color: var(--green-text);
+    }
+
+    .kpi-val span {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .kpi-note {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Card base */
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 18px;
+      padding: clamp(22px, 2.4vw, 30px);
+      box-shadow: 0 12px 30px rgba(0, 56, 80, 0.06);
+      animation: fadeUp 0.55s ease 0.14s both;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-head h2 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--navy);
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend i.solid {
+      width: 18px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: #005b7c;
+      display: inline-block;
+    }
+
+    .legend i.dashed {
+      width: 18px;
+      height: 0;
+      border-top: 3px dashed #39b8cf;
+      display: inline-block;
+    }
+
+    /* Growth SVG chart */
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .draw-line {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawStroke 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .draw-area {
+      opacity: 0;
+      animation: fadeIn 0.9s ease 0.55s forwards;
+    }
+
+    .chart-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f1f9fc;
+      border: 1px solid rgba(0, 91, 124, 0.1);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .chart-note strong {
+      color: var(--navy);
+    }
+
+    /* Monthly table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+    }
+
+    .data-table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .data-table thead th {
+      background: linear-gradient(90deg, #003952 0%, #004e6b 100%);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 13px 16px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .data-table thead th.num,
+    .data-table tbody td.num,
+    .data-table tfoot td.num {
+      text-align: center;
+    }
+
+    .data-table tbody td {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.07);
+      color: var(--navy);
+    }
+
+    .data-table tbody tr.active {
+      background: #e3f5fa;
+      font-weight: 600;
+    }
+
+    .data-table tbody tr.peak {
+      background: #d5f0f8;
+      font-weight: 700;
+    }
+
+    .net-pos {
+      color: var(--green-text);
+      font-weight: 700;
+    }
+
+    .net-neg {
+      color: #9f2c1f;
+      font-weight: 700;
+    }
+
+    .data-table tfoot td {
+      background: linear-gradient(90deg, #003952 0%, #004e6b 100%);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 13px 16px;
+    }
+
+    /* Insight cards */
+    .insights-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .insight-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 22px rgba(0, 56, 80, 0.05);
+      animation: fadeUp 0.55s ease 0.25s both;
+    }
+
+    .insight-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e1f4fa;
+      color: var(--teal);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .insight-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .insight-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .insights-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .banner { flex-direction: column; align-items: flex-start; }
+      .kpi-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" href="./index.html#mgmt-manpower">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Management Analytics
+      </a>
+      <a class="nav-pill next" href="./komposisi-tenaga-kerja.html">
+        Komposisi tenaga kerja
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; MANAGEMENT ANALYTICS 2026</div>
+        <h1>Tren Manpower 2026</h1>
+        <p>Pertumbuhan dan dinamika jumlah tenaga kerja PT Megah Dinar Calakan sepanjang Januari – Desember 2026.</p>
+      </div>
+      <div class="banner-date">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        Januari – Desember 2026
+      </div>
+    </header>
+
+    <!-- Row 1: 4 KPI Summary Cards -->
+    <section class="kpi-row" aria-label="Ringkasan tren manpower 2026">
+      <article class="kpi-card" style="animation-delay:0.04s">
+        <div class="kpi-label">
+          <span class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </span>
+          Manpower Awal
+        </div>
+        <div class="kpi-val"><strong>35</strong><span>orang</span></div>
+        <p class="kpi-note">Baseline Januari 2026</p>
+      </article>
+
+      <article class="kpi-card" style="animation-delay:0.08s">
+        <div class="kpi-label">
+          <span class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          Total Desember
+        </div>
+        <div class="kpi-val"><strong>56</strong><span>orang</span></div>
+        <p class="kpi-note">42 karyawan aktif · 14 MagangHub</p>
+      </article>
+
+      <article class="kpi-card accent" style="animation-delay:0.12s">
+        <div class="kpi-label">
+          <span class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+          </span>
+          Pertumbuhan Total
+        </div>
+        <div class="kpi-val"><strong>+60%</strong></div>
+        <p class="kpi-note">+21 orang vs Januari (35)</p>
+      </article>
+
+      <article class="kpi-card" style="animation-delay:0.16s">
+        <div class="kpi-label">
+          <span class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </span>
+          Perubahan Bersih Karyawan
+        </div>
+        <div class="kpi-val"><strong>+8</strong><span>orang</span></div>
+        <p class="kpi-note">20 masuk · 12 keluar (tanpa MagangHub)</p>
+      </article>
+    </section>
+
+    <!-- Row 2: Dual-line SVG Growth Chart -->
+    <section class="card" aria-label="Grafik pergerakan manpower Januari hingga Desember 2026">
+      <div class="card-top">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </span>
+          <h2>Pergerakan Manpower Jan – Des 2026</h2>
+        </div>
+        <div class="legend">
+          <span><i class="solid"></i>Total Manpower (termasuk MagangHub)</span>
+          <span><i class="dashed"></i>Karyawan Aktif (tanpa MagangHub)</span>
+        </div>
+      </div>
+
+      <!-- Y scale: 25 (y=280) to 60 (y=36) => 244 / 35 = 6.9714 px per unit -->
+      <!-- X positions: Jan=70, step=80 => Des=950 -->
+      <svg viewBox="0 0 1000 326" class="chart-svg" role="img" aria-label="Grafik garis pertumbuhan karyawan aktif dan total manpower sepanjang 2026">
+        <defs>
+          <linearGradient id="mp-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b88ad" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0b88ad" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Horizontal grid lines: 60, 50, 40, 30 -->
+        <g stroke="rgba(0,73,100,0.1)" stroke-width="1">
+          <line x1="56" y1="36" x2="968" y2="36"/>
+          <line x1="56" y1="106" x2="968" y2="106"/>
+          <line x1="56" y1="175" x2="968" y2="175"/>
+          <line x1="56" y1="245" x2="968" y2="245"/>
+          <line x1="56" y1="280" x2="968" y2="280" stroke="rgba(0,73,100,0.22)"/>
+        </g>
+
+        <g fill="#5a7282" font-size="13" text-anchor="end">
+          <text x="44" y="40">60</text>
+          <text x="44" y="110">50</text>
+          <text x="44" y="179">40</text>
+          <text x="44" y="249">30</text>
+        </g>
+
+        <!-- Area fill under Total Manpower -->
+        <!-- Values total: Jan 34, Feb 39, Mar 39, Apr 38, Mei 36, Jun 35, Jul 34, Agu 35, Sep 32, Okt 36, Nov 49, Des 56 -->
+        <path class="draw-area" d="M70 217 L150 182 L230 182 L310 189 L390 203 L470 210 L550 217 L630 210 L710 231 L790 203 L870 113 L950 64 L950 280 L70 280 Z" fill="url(#mp-area)"/>
+
+        <!-- Dashed line: Karyawan Aktif only (Nov 42, Des 42) -->
+        <polyline class="draw-line" pathLength="100"
+          points="70,217 150,182 230,182 310,189 390,203 470,210 550,217 630,210 710,231 790,203 870,161 950,161"
+          fill="none" stroke="#39b8cf" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Solid line: Total Manpower -->
+        <polyline class="draw-line" pathLength="100"
+          points="70,217 150,182 230,182 310,189 390,203 470,210 550,217 630,210 710,231 790,203 870,113 950,64"
+          fill="none" stroke="#004e6b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Data points: Total Manpower -->
+        <g fill="#ffffff" stroke="#004e6b" stroke-width="2.5">
+          <circle cx="70" cy="217" r="5"/>
+          <circle cx="150" cy="182" r="5"/>
+          <circle cx="230" cy="182" r="5"/>
+          <circle cx="310" cy="189" r="5"/>
+          <circle cx="390" cy="203" r="5"/>
+          <circle cx="470" cy="210" r="5"/>
+          <circle cx="550" cy="217" r="5"/>
+          <circle cx="630" cy="210" r="5"/>
+          <circle cx="710" cy="231" r="5"/>
+          <circle cx="790" cy="203" r="5"/>
+          <circle cx="870" cy="113" r="5.5"/>
+          <circle cx="950" cy="64" r="6.5" fill="#003e5c" stroke="#ffffff" stroke-width="2.5"/>
+        </g>
+
+        <!-- Data points: Karyawan Aktif Nov & Des -->
+        <g fill="#ffffff" stroke="#39b8cf" stroke-width="2.5">
+          <circle cx="870" cy="161" r="5"/>
+          <circle cx="950" cy="161" r="5"/>
+        </g>
+
+        <!-- Value labels -->
+        <g fill="#003e5c" font-size="13" font-weight="700" text-anchor="middle">
+          <text x="70" y="203">34</text>
+          <text x="150" y="168">39</text>
+          <text x="230" y="168">39</text>
+          <text x="310" y="175">38</text>
+          <text x="390" y="189">36</text>
+          <text x="470" y="196">35</text>
+          <text x="550" y="203">34</text>
+          <text x="630" y="196">35</text>
+          <text x="710" y="254">32</text>
+          <text x="790" y="189">36</text>
+          <text x="870" y="99">49</text>
+          <text x="950" y="182" fill="#0e8eb2">42</text>
+        </g>
+
+        <!-- Peak badge for Dec Total = 56 -->
+        <g transform="translate(922,26)">
+          <rect width="56" height="26" rx="7" fill="#003e5c"/>
+          <text x="28" y="17.5" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">56</text>
+        </g>
+
+        <!-- X axis labels -->
+        <g fill="#003e5c" font-size="13" text-anchor="middle">
+          <text x="70" y="308">Jan</text>
+          <text x="150" y="308">Feb</text>
+          <text x="230" y="308">Mar</text>
+          <text x="310" y="308">Apr</text>
+          <text x="390" y="308">Mei</text>
+          <text x="470" y="308">Jun</text>
+          <text x="550" y="308">Jul</text>
+          <text x="630" y="308">Agu</text>
+          <text x="710" y="308">Sep</text>
+          <text x="790" y="308">Okt</text>
+          <text x="870" y="308">Nov</text>
+          <text x="950" y="308">Des</text>
+        </g>
+      </svg>
+
+      <div class="chart-note">
+        <strong>Catatan rekonsiliasi data:</strong> Executive Summary 2026 mencatat baseline awal Januari sebanyak <strong>35 orang</strong> (+60% menjadi 56 di Desember). Seri bulanan dihitung mundur dari posisi akhir Desember (<strong>42 karyawan aktif</strong>, dengan 20 karyawan masuk &amp; 12 keluar sepanjang tahun) ditambah peserta aktif <strong>Program MagangHub</strong> mulai November (7 peserta) dan Desember (14 peserta aktif dari 16 rekrutmen awal; 2 mengundurkan diri).
+      </div>
+    </section>
+
+    <!-- Row 3: Monthly Movement Table -->
+    <section class="card" aria-label="Tabel rincian pergerakan manpower per bulan 2026">
+      <div class="card-top">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+          </span>
+          <h2>Rincian Pergerakan Manpower per Bulan</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Bulan</th>
+              <th class="num">Karyawan Masuk</th>
+              <th class="num">Karyawan Keluar</th>
+              <th class="num">Neto Karyawan</th>
+              <th class="num">Karyawan Aktif</th>
+              <th class="num">MagangHub Aktif</th>
+              <th class="num">Total Manpower</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Januari</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">34</td><td class="num">0</td><td class="num">34</td></tr>
+            <tr class="active"><td>Februari</td><td class="num">5</td><td class="num">0</td><td class="num net-pos">+5</td><td class="num">39</td><td class="num">0</td><td class="num">39</td></tr>
+            <tr><td>Maret</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">39</td><td class="num">0</td><td class="num">39</td></tr>
+            <tr><td>April</td><td class="num">0</td><td class="num">1</td><td class="num net-neg">-1</td><td class="num">38</td><td class="num">0</td><td class="num">38</td></tr>
+            <tr><td>Mei</td><td class="num">0</td><td class="num">2</td><td class="num net-neg">-2</td><td class="num">36</td><td class="num">0</td><td class="num">36</td></tr>
+            <tr><td>Juni</td><td class="num">0</td><td class="num">1</td><td class="num net-neg">-1</td><td class="num">35</td><td class="num">0</td><td class="num">35</td></tr>
+            <tr><td>Juli</td><td class="num">0</td><td class="num">1</td><td class="num net-neg">-1</td><td class="num">34</td><td class="num">0</td><td class="num">34</td></tr>
+            <tr class="active"><td>Agustus</td><td class="num">1</td><td class="num">0</td><td class="num net-pos">+1</td><td class="num">35</td><td class="num">0</td><td class="num">35</td></tr>
+            <tr><td>September</td><td class="num">0</td><td class="num">3</td><td class="num net-neg">-3</td><td class="num">32</td><td class="num">0</td><td class="num">32</td></tr>
+            <tr class="active"><td>Oktober</td><td class="num">8</td><td class="num">4</td><td class="num net-pos">+4</td><td class="num">36</td><td class="num">0</td><td class="num">36</td></tr>
+            <tr class="active"><td>November</td><td class="num">6</td><td class="num">0</td><td class="num net-pos">+6</td><td class="num">42</td><td class="num">7</td><td class="num">49</td></tr>
+            <tr class="peak"><td>Desember</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">42</td><td class="num">14</td><td class="num">56</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total / Akhir 2026</td>
+              <td class="num">20</td>
+              <td class="num">12</td>
+              <td class="num">+8</td>
+              <td class="num">42</td>
+              <td class="num">14</td>
+              <td class="num">56</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Row 4: Key Insights -->
+    <section class="insights-row" aria-label="Temuan utama tren manpower 2026">
+      <article class="insight-card">
+        <span class="insight-tag">Puncak Mobilitas</span>
+        <h3>Oktober paling dinamis</h3>
+        <p>Tercatat 8 karyawan masuk dan 4 keluar dalam satu bulan (perubahan bersih +4), sekaligus menjadi bulan turnover tertinggi sepanjang 2026.</p>
+      </article>
+
+      <article class="insight-card">
+        <span class="insight-tag">Program MagangHub</span>
+        <h3>Lonjakan Kuartal IV</h3>
+        <p>Rekrutmen MagangHub dimulai November (7 peserta) dan Desember (9 peserta). Setelah 2 mengundurkan diri, 14 peserta aktif memperkuat total tim.</p>
+      </article>
+
+      <article class="insight-card">
+        <span class="insight-tag">Pertumbuhan Bersih</span>
+        <h3>Ekspansi tim signifikan</h3>
+        <p>Jumlah karyawan aktif tumbuh bersih +8 orang, sementara total tenaga kerja termasuk MagangHub mencapai 56 orang per Desember 2026 (+60% vs baseline Jan).</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
+

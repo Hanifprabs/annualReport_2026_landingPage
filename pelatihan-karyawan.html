@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning &amp; Development · HR 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --teal-dark: #00354d;
+      --blue: #0b7ea5;
+      --aqua: #6fdbe8;
+      --aqua-mid: #3ec1d6;
+      --aqua-soft: #e1f4fa;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 52px;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(100%, 1380px);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 36px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 55% 130% at 88% 50%, rgba(16, 132, 166, 0.55), transparent 65%),
+        linear-gradient(125deg, #00354e 0%, #004e6b 58%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 53, 78, 0.16);
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-date {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b4ecf8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: #d6f4fb;
+      max-width: 60ch;
+    }
+
+    .banner-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: #e4f8fd;
+      white-space: nowrap;
+    }
+
+    /* Row 1: 4 KPI cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(145deg, #f5fbfd 0%, #eaf6fb 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 18px;
+      padding: clamp(18px, 2vw, 24px);
+      box-shadow: 0 10px 26px rgba(0, 56, 80, 0.05);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .kpi-card.primary {
+      background: linear-gradient(135deg, #003e5c 0%, #005b7c 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(0, 62, 92, 0.2);
+    }
+
+    .kpi-card.primary .kpi-icon {
+      background: rgba(112, 222, 250, 0.2);
+      color: #adf0ff;
+    }
+
+    .kpi-card.primary .kpi-stat strong,
+    .kpi-card.primary .kpi-stat span {
+      color: #ffffff;
+    }
+
+    .kpi-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #dff3f9;
+      color: var(--teal);
+      flex: none;
+    }
+
+    .kpi-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kpi-stat strong {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .kpi-stat span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    /* Card base */
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 18px;
+      padding: clamp(20px, 2.2vw, 28px);
+      box-shadow: 0 12px 30px rgba(0, 56, 80, 0.06);
+      animation: fadeUp 0.55s ease 0.1s both;
+    }
+
+    .chart-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #e1f4fa;
+      color: var(--teal);
+      flex: none;
+    }
+
+    .icon-badge.dark {
+      background: linear-gradient(135deg, #003e5c 0%, #076c8b 100%);
+      color: #ffffff;
+    }
+
+    .card-head h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .card-head p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Row 2: 3-column evaluation cards (Photo 2) */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .eval-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .eval-sublabel {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-main {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-main strong {
+      font-size: clamp(2.1rem, 2.8vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--navy);
+    }
+
+    .score-main span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dff4fa;
+      color: #004964;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e6f3f8;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #003e5c 0%, #0b7ea5 65%, #4ec6d9 100%);
+      transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metric-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      margin-top: 2px;
+    }
+
+    .metric-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+      font-size: 0.85rem;
+      color: #294c60;
+    }
+
+    .metric-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #dff4fa;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .metric-list b {
+      font-size: 0.92rem;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+
+    /* Impact Donut Card */
+    .impact-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex: 1;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 162px;
+      height: 162px;
+      flex: none;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-seg {
+      transition: stroke-dasharray 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center strong {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+    }
+
+    .donut-center span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .impact-legend {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      min-width: 150px;
+      flex: 1;
+    }
+
+    .impact-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #294c60;
+    }
+
+    .impact-legend .lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .impact-legend i {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex: none;
+    }
+
+    .impact-legend b {
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .impact-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(145deg, #f1f9fd 0%, #e6f5fb 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: #2a4d61;
+      line-height: 1.45;
+    }
+
+    .impact-callout svg {
+      color: var(--blue);
+      flex: none;
+      margin-top: 2px;
+    }
+
+    .impact-callout b {
+      color: var(--navy);
+    }
+
+    /* Legend & Stacked bar chart */
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend i {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend i.int { background: linear-gradient(180deg, #007494 0%, #003e5c 100%); }
+    .legend i.eks { background: linear-gradient(180deg, #86e5f0 0%, #4ec6d9 100%); }
+
+    .chart-shell {
+      position: relative;
+      height: 290px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-bottom: 28px;
+    }
+
+    .plot-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bars-grid {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      align-items: end;
+      border-bottom: 1.5px solid rgba(0, 73, 100, 0.18);
+      padding: 0 6px;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .grid-lines span {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: rgba(0, 73, 100, 0.08);
+    }
+
+    .grid-lines span:last-child {
+      background: transparent;
+    }
+
+    .bar-col {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .bar-num {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .bar-stack {
+      width: 72%;
+      max-width: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 7px 7px 0 0;
+      overflow: hidden;
+      transform-origin: bottom;
+      animation: growBar 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: filter 0.18s ease;
+    }
+
+    .bar-stack:hover {
+      filter: brightness(1.08);
+    }
+
+    .seg-eks {
+      background: linear-gradient(180deg, #86e5f0 0%, #4ec6d9 100%);
+      width: 100%;
+    }
+
+    .seg-int {
+      background: linear-gradient(180deg, #007494 0%, #003e5c 100%);
+      width: 100%;
+    }
+
+    .x-axis {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      padding: 9px 6px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--navy);
+    }
+
+    /* Fokus Materi Pelatihan (updated to Photo 2 details) */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .topic-card {
+      background: linear-gradient(145deg, #f3fafd 0%, #e7f5fa 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 56, 80, 0.1);
+    }
+
+    .topic-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #dff3f9;
+      color: var(--teal);
+    }
+
+    .topic-card strong {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .topic-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Area Perbaikan (Photo 3) */
+    .improve-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .improve-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f4fafd 0%, #e9f5fa 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .improve-item:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .improve-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0b7ea5 0%, #004964 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: 0 4px 10px rgba(0, 73, 100, 0.16);
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes growBar {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .eval-grid {
+        grid-template-columns: 1fr;
+      }
+      .topics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+      .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .improve-grid {
+        grid-template-columns: 1fr;
+      }
+      .x-axis {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" id="back-link" href="./index.html#proyek-hr-q5">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span id="back-label">Sorotan HR</span>
+      </a>
+      <script>
+        (function () {
+          var f = new URLSearchParams(location.search).get('from');
+          if (f === 'mgmt-training') {
+            document.getElementById('back-link').setAttribute('href', './index.html#mgmt-training');
+            document.getElementById('back-label').textContent = 'Management Analytics';
+          } else if (f === 'proyek-hr-q5') {
+            document.getElementById('back-link').setAttribute('href', './index.html#proyek-hr-q5');
+          }
+        })();
+      </script>
+      <a class="nav-pill next" href="./karyawan-keluar.html">
+        Karyawan keluar
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; HR 2026</div>
+        <h1>Learning &amp; Development</h1>
+        <p>Rekapitulasi pelaksanaan, evaluasi peserta, dampak kompetensi, umpan balik trainer, dan area perbaikan pelatihan karyawan MEDEVIS periode Januari – Desember 2026.</p>
+      </div>
+      <div class="banner-date">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        Januari – Desember 2026
+      </div>
+    </header>
+
+    <!-- Row 1: 4 KPI cards -->
+    <section class="kpi-row" aria-label="Ringkasan pelatihan karyawan 2026">
+      <article class="kpi-card primary" style="animation-delay: 0.04s;">
+        <div class="kpi-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+        </div>
+        <div class="kpi-stat">
+          <strong>86</strong>
+          <span>Total<br />Kegiatan<br />Pelatihan</span>
+        </div>
+      </article>
+
+      <article class="kpi-card" style="animation-delay: 0.08s;">
+        <div class="kpi-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+        </div>
+        <div class="kpi-stat">
+          <strong>82</strong>
+          <span>Pelatihan<br />Internal</span>
+        </div>
+      </article>
+
+      <article class="kpi-card" style="animation-delay: 0.12s;">
+        <div class="kpi-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="kpi-stat">
+          <strong>4</strong>
+          <span>Pelatihan<br />Eksternal</span>
+        </div>
+      </article>
+
+      <article class="kpi-card" style="animation-delay: 0.16s;">
+        <div class="kpi-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
+        </div>
+        <div class="kpi-stat">
+          <strong>285</strong>
+          <span>Akumulasi<br />Peserta*</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 2: Evaluasi Pelatihan, Dampak terhadap Kompetensi, Feedback Trainer (Photo 2) -->
+    <section class="eval-grid" aria-label="Evaluasi pelatihan, dampak kompetensi, dan feedback trainer">
+      <!-- Card 1: Evaluasi Pelatihan -->
+      <article class="card eval-card">
+        <div class="card-head">
+          <div class="icon-badge dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h2>Evaluasi Pelatihan</h2>
+            <p>(20 Responden)</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="eval-sublabel">Rata-rata Penilaian Keseluruhan</div>
+          <div class="score-hero">
+            <div class="score-main"><strong>3,70</strong><span>/4,00</span></div>
+            <span class="score-pill">92,50%</span>
+          </div>
+        </div>
+
+        <div class="score-track" aria-hidden="true">
+          <div class="score-fill" data-width="92.5%"></div>
+        </div>
+
+        <ul class="metric-list">
+          <li><span>Penguasaan materi oleh trainer</span><b>3,75</b></li>
+          <li><span>Kesempatan diskusi &amp; tanya jawab</span><b>3,75</b></li>
+          <li><span>Kemampuan trainer menjelaskan</span><b>3,70</b></li>
+          <li><span>Materi sistematis &amp; mudah dipahami</span><b>3,65</b></li>
+          <li><span>Pemahaman peserta setelah training</span><b>3,45</b></li>
+        </ul>
+      </article>
+
+      <!-- Card 2: Dampak terhadap Kompetensi -->
+      <article class="card eval-card">
+        <div class="card-head">
+          <div class="icon-badge dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V9"/><path d="M18 17v-3"/></svg>
+          </div>
+          <div>
+            <h2>Dampak terhadap Kompetensi</h2>
+            <p>Survei peningkatan pasca pelatihan</p>
+          </div>
+        </div>
+
+        <div class="impact-body">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut-svg" role="img" aria-label="40% sangat meningkat, 45% meningkat, 15% cukup meningkat">
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#e8f5fa" stroke-width="18"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#003e5c" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="0" data-seg="40"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#0b7ea5" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="-40" data-seg="45"></circle>
+              <circle class="donut-seg" pathLength="100" cx="60" cy="60" r="42" fill="none" stroke="#7bd4e8" stroke-width="18" stroke-dasharray="0 100" stroke-dashoffset="-85" data-seg="15"></circle>
+            </svg>
+            <div class="donut-center">
+              <strong>85%</strong>
+              <span>Kompetensi<br />Meningkat</span>
+            </div>
+          </div>
+
+          <ul class="impact-legend">
+            <li><span class="lbl"><i style="background:#003e5c"></i>Sangat meningkat</span><b>40%</b></li>
+            <li><span class="lbl"><i style="background:#0b7ea5"></i>Meningkat</span><b>45%</b></li>
+            <li><span class="lbl"><i style="background:#7bd4e8"></i>Cukup meningkat</span><b>15%</b></li>
+          </ul>
+        </div>
+
+        <div class="impact-callout">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <p><b>85% peserta (17 dari 20)</b> menyatakan kompetensinya meningkat atau sangat meningkat setelah pelatihan.</p>
+        </div>
+      </article>
+
+      <!-- Card 3: Feedback Trainer -->
+      <article class="card eval-card">
+        <div class="card-head">
+          <div class="icon-badge dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/><path d="m17 11 1.5 1.5L21 10"/></svg>
+          </div>
+          <div>
+            <h2>Feedback Trainer</h2>
+            <p>(12 Responden)</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="eval-sublabel">Rata-rata Kualitas Trainer</div>
+          <div class="score-hero">
+            <div class="score-main"><strong>3,58</strong><span>/4,00</span></div>
+            <span class="score-pill">89,58%</span>
+          </div>
+        </div>
+
+        <div class="score-track" aria-hidden="true">
+          <div class="score-fill" data-width="89.58%"></div>
+        </div>
+
+        <ul class="metric-list">
+          <li><span class="metric-name"><span class="check-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Keterbukaan terhadap pertanyaan</span><b>3,75</b></li>
+          <li><span class="metric-name"><span class="check-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Membangun suasana interaktif</span><b>3,67</b></li>
+          <li><span class="metric-name"><span class="check-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Kemampuan menjelaskan materi</span><b>3,58</b></li>
+          <li><span class="metric-name"><span class="check-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Menjawab pertanyaan dengan baik</span><b>3,50</b></li>
+          <li><span class="metric-name"><span class="check-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Komunikasi profesional</span><b>3,50</b></li>
+          <li><span class="metric-name"><span class="check-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Antusiasme selama training</span><b>3,50</b></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Row 3: Stacked bar chart (full width) -->
+    <section class="card" aria-label="Jumlah Kegiatan Pelatihan per Bulan">
+      <div class="chart-top">
+        <div class="card-head">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+          </div>
+          <h2>Kegiatan Pelatihan per Bulan</h2>
+        </div>
+        <div class="legend" aria-label="Keterangan grafik">
+          <span><i class="int"></i>Internal</span>
+          <span><i class="eks"></i>Eksternal</span>
+        </div>
+      </div>
+
+      <div class="chart-shell">
+        <div class="y-axis" aria-hidden="true">
+          <span>18</span><span>16</span><span>14</span><span>12</span><span>10</span>
+          <span>8</span><span>6</span><span>4</span><span>2</span><span>0</span>
+        </div>
+        <div class="plot-area">
+          <div class="bars-grid" role="img" aria-label="Jan 4, Feb 8, Mar 3, Apr 4, Mei 3, Jun 11, Jul 6, Agu 10 (9 internal, 1 eksternal), Sep 8 (7 internal, 1 eksternal), Okt 9, Nov 16 (15 internal, 1 eksternal), Des 4 (3 internal, 1 eksternal)">
+            <div class="grid-lines" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="bar-col">
+              <div class="bar-num">4</div>
+              <div class="bar-stack" style="height:22.22%;animation-delay:0.04s;" title="Januari: 4 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">8</div>
+              <div class="bar-stack" style="height:44.44%;animation-delay:0.08s;" title="Februari: 8 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">3</div>
+              <div class="bar-stack" style="height:16.67%;animation-delay:0.12s;" title="Maret: 3 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">4</div>
+              <div class="bar-stack" style="height:22.22%;animation-delay:0.16s;" title="April: 4 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">3</div>
+              <div class="bar-stack" style="height:16.67%;animation-delay:0.20s;" title="Mei: 3 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">11</div>
+              <div class="bar-stack" style="height:61.11%;animation-delay:0.24s;" title="Juni: 11 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">6</div>
+              <div class="bar-stack" style="height:33.33%;animation-delay:0.28s;" title="Juli: 6 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">10</div>
+              <div class="bar-stack" style="height:55.56%;animation-delay:0.32s;" title="Agustus: 9 Internal, 1 Eksternal">
+                <div class="seg-eks" style="height:10%"></div>
+                <div class="seg-int" style="height:90%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">8</div>
+              <div class="bar-stack" style="height:44.44%;animation-delay:0.36s;" title="September: 7 Internal, 1 Eksternal">
+                <div class="seg-eks" style="height:12.5%"></div>
+                <div class="seg-int" style="height:87.5%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">9</div>
+              <div class="bar-stack" style="height:50%;animation-delay:0.40s;" title="Oktober: 9 Internal, 0 Eksternal">
+                <div class="seg-int" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">16</div>
+              <div class="bar-stack" style="height:88.89%;animation-delay:0.44s;" title="November: 15 Internal, 1 Eksternal">
+                <div class="seg-eks" style="height:6.25%"></div>
+                <div class="seg-int" style="height:93.75%"></div>
+              </div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-num">4</div>
+              <div class="bar-stack" style="height:22.22%;animation-delay:0.48s;" title="Desember: 3 Internal, 1 Eksternal">
+                <div class="seg-eks" style="height:25%"></div>
+                <div class="seg-int" style="height:75%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="x-axis" aria-hidden="true">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+            <span>Mei</span><span>Jun</span><span>Jul</span><span>Agu</span>
+            <span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">*Akumulasi peserta menghitung setiap keikutsertaan karyawan dalam kegiatan pelatihan sepanjang tahun 2026.</p>
+    </section>
+
+    <!-- Row 4: Fokus Materi Pelatihan (updated details from Photo 2) -->
+    <section class="card" style="animation-delay: 0.18s;" aria-label="Fokus Materi Pelatihan">
+      <div class="card-head">
+        <div class="icon-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/><path d="m2 9 10 6 10-6"/></svg>
+        </div>
+        <h2>Fokus Materi Pelatihan</h2>
+      </div>
+
+      <div class="topics-grid">
+        <div class="topic-card">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <strong>Product<br />Knowledge</strong>
+          <span>(Produk &amp; Katalog)</span>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+          </div>
+          <strong>Medical<br />Knowledge</strong>
+          <span>(Anatomi &amp; Istilah Medis)</span>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+          </div>
+          <strong>Technical &amp;<br />Surgical</strong>
+          <span>(THR, TKR, Arthroscopy)</span>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <strong>Operational<br />Knowledge</strong>
+          <span>(Jobdesk, Proses Kerja, R&amp;D, Finance)</span>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <strong>Soft Skills</strong>
+          <span>(Etika Kerja, Komunikasi, Manajemen Diri)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 5: Area Perbaikan (Photo 3) -->
+    <section class="card" style="animation-delay: 0.22s;" aria-label="Area Perbaikan Pelatihan">
+      <div class="card-head">
+        <div class="icon-badge dark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div>
+          <h2>Area Perbaikan</h2>
+          <p>Rencana tindak lanjut peningkatan kualitas pelatihan tahun 2027</p>
+        </div>
+      </div>
+
+      <div class="improve-grid">
+        <div class="improve-item">
+          <span class="improve-check" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Pendalaman materi teknis &amp; istilah medis.</span>
+        </div>
+
+        <div class="improve-item">
+          <span class="improve-check" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Penyusunan silabus dan rundown lebih terstruktur.</span>
+        </div>
+
+        <div class="improve-item">
+          <span class="improve-check" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Menambah praktik, simulasi, dan studi kasus.</span>
+        </div>
+
+        <div class="improve-item">
+          <span class="improve-check" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Penyesuaian metode untuk peserta non-medis.</span>
+        </div>
+
+        <div class="improve-item">
+          <span class="improve-check" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Penjadwalan pelatihan yang lebih fleksibel (termasuk tim lapangan).</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const fills = document.querySelectorAll('.score-fill[data-width]');
+      const segs = document.querySelectorAll('.donut-seg[data-seg]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function applyValues() {
+        fills.forEach((el) => {
+          el.style.width = el.getAttribute('data-width');
+        });
+        segs.forEach((el) => {
+          el.setAttribute('stroke-dasharray', el.getAttribute('data-seg') + ' 100');
+        });
+      }
+
+      if (reduce) {
+        applyValues();
+      } else {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(applyValues);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

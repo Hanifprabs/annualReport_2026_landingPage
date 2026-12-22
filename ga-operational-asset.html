@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operational &amp; Asset Report 2026 · GA · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --teal-dark: #00354d;
+      --blue: #0878b3;
+      --aqua: #5ccfe0;
+      --sky-bg: #e1f4fa;
+      --sky-text: #07597c;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 52px;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(100%, 1400px);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Hero Banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 60% 140% at 90% 45%, rgba(16, 146, 184, 0.42), transparent 65%),
+        linear-gradient(125deg, #002e47 0%, #004c6d 56%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 46, 71, 0.18);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 18% center / 42% auto no-repeat;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-stats {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9be7fb;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: #d4f1f9;
+      max-width: 62ch;
+    }
+
+    .banner-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: none;
+    }
+
+    .banner-stat {
+      text-align: right;
+      padding: 13px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(112, 222, 250, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .banner-stat strong {
+      display: block;
+      font-size: clamp(1.55rem, 2.3vw, 2.1rem);
+      line-height: 1.05;
+      color: #70defa;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .banner-stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #d4f1f9;
+      white-space: nowrap;
+    }
+
+    /* Section Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(20px, 2.4vw, 28px);
+      box-shadow: 0 14px 32px rgba(0, 56, 80, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .ops-card { animation-delay: 0.14s; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e1f4fa 0%, #c8ecf8 100%);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .card-head h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .card-head p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Donut & Total Inventory */
+    .inv-hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px 6px;
+      flex: 1;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      flex: none;
+    }
+
+    .donut-wrap svg {
+      width: 174px;
+      height: 174px;
+      transform: rotate(-90deg);
+      display: block;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center strong {
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .donut-center span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-top: 3px;
+    }
+
+    .inv-summary {
+      display: grid;
+      gap: 8px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .inv-total-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+
+    .inv-total-num {
+      font-size: clamp(2.1rem, 3vw, 2.7rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .inv-total-num span {
+      font-size: 1.15rem;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .inv-total-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Inventory Breakdown List */
+    .comp-list {
+      display: grid;
+      gap: 12px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .comp-row {
+      background: linear-gradient(145deg, #f7fcfe 0%, #edf7fb 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .comp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .comp-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .comp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .comp-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .comp-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .comp-val small {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-left: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 73, 100, 0.09);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      display: block;
+    }
+
+    /* Operational Cost Section */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ops-item {
+      background: linear-gradient(150deg, #f6fbfd 0%, #eaf6fb 100%);
+      border: 1px solid rgba(0, 73, 100, 0.09);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ops-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 56, 80, 0.08);
+    }
+
+    .ops-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ops-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 73, 100, 0.1);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .ops-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.32;
+    }
+
+    .ops-amount {
+      margin-top: auto;
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ops-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .ops-total-bar {
+      border-radius: 16px;
+      padding: 16px 24px;
+      background: linear-gradient(125deg, #002e47 0%, #004c6d 65%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 26px rgba(0, 46, 71, 0.16);
+    }
+
+    .ops-total-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #d4f1f9;
+    }
+
+    .ops-total-val {
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 980px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .ops-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .banner-stat {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a class="nav-pill back" href="./index.html#proyek-ga-asset">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Sorotan GA
+      </a>
+      <a class="nav-pill next" href="./index.html#proyek-legal">
+        Sorotan Legal
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero Banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; GENERAL AFFAIRS (GA) 2026</div>
+        <h1>Operational &amp; Asset Report 2026</h1>
+        <p>Ringkasan pengelolaan operasional, fasilitas, dan inventaris untuk mendukung kelancaran aktivitas perusahaan.</p>
+      </div>
+      <div class="banner-stats">
+        <div class="banner-stat">
+          <strong>347 Unit</strong>
+          <span>Inventaris Kantor</span>
+        </div>
+        <div class="banner-stat">
+          <strong>Rp 23,37 Jt</strong>
+          <span>Total Biaya Operasional GA</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Inventaris Kantor & Komposisi Inventaris -->
+    <section class="grid-2" aria-label="Inventaris Kantor dan Komposisi Inventaris">
+      <article class="card">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
+          <div>
+            <h2>Inventaris Kantor</h2>
+            <p>Total inventaris tercatat di lingkungan kantor</p>
+          </div>
+        </div>
+
+        <div class="inv-hero">
+          <div class="donut-wrap" aria-label="Proporsi 347 unit inventaris kantor">
+            <svg viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.915" fill="none" stroke="#e4f3f8" stroke-width="5.2" />
+              <!-- Kebersihan & Lain-lain: 173/347 = 49.86% -->
+              <circle cx="21" cy="21" r="15.915" fill="none" stroke="#003e5c" stroke-width="5.2" stroke-dasharray="49.86 50.14" stroke-dashoffset="0" />
+              <!-- Furnitur: 91/347 = 26.22% -->
+              <circle cx="21" cy="21" r="15.915" fill="none" stroke="#0878b3" stroke-width="5.2" stroke-dasharray="26.22 73.78" stroke-dashoffset="-49.86" />
+              <!-- Rak & Lemari: 45/347 = 12.97% -->
+              <circle cx="21" cy="21" r="15.915" fill="none" stroke="#39b8cf" stroke-width="5.2" stroke-dasharray="12.97 87.03" stroke-dashoffset="-76.08" />
+              <!-- Peralatan Elektronik: 38/347 = 10.95% -->
+              <circle cx="21" cy="21" r="15.915" fill="none" stroke="#70defa" stroke-width="5.2" stroke-dasharray="10.95 89.05" stroke-dashoffset="-89.05" />
+            </svg>
+            <div class="donut-center">
+              <strong>347</strong>
+              <span>Unit</span>
+            </div>
+          </div>
+
+          <div class="inv-summary">
+            <span class="inv-total-label">Total Aset Tercatat</span>
+            <div class="inv-total-num">347 <span>Unit</span></div>
+            <p class="inv-total-desc">Tersebar ke dalam 4 kategori utama fasilitas dan perlengkapan kerja di lingkungan kantor MEDEVIS.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          </span>
+          <div>
+            <h2>Komposisi Inventaris</h2>
+            <p>Distribusi unit berdasarkan kategori aset kantor</p>
+          </div>
+        </div>
+
+        <div class="comp-list">
+          <div class="comp-row">
+            <div class="comp-top">
+              <div class="comp-left">
+                <span class="comp-dot" style="background:#70defa;"></span>
+                <span class="comp-name">Peralatan Elektronik</span>
+              </div>
+              <span class="comp-val">38 unit <small>(10,95%)</small></span>
+            </div>
+            <span class="bar-track"><span class="bar-fill" style="width:10.95%;background:#70defa;"></span></span>
+          </div>
+
+          <div class="comp-row">
+            <div class="comp-top">
+              <div class="comp-left">
+                <span class="comp-dot" style="background:#0878b3;"></span>
+                <span class="comp-name">Furnitur (Meja, Kursi, Sofa)</span>
+              </div>
+              <span class="comp-val">91 unit <small>(26,22%)</small></span>
+            </div>
+            <span class="bar-track"><span class="bar-fill" style="width:26.22%;background:#0878b3;"></span></span>
+          </div>
+
+          <div class="comp-row">
+            <div class="comp-top">
+              <div class="comp-left">
+                <span class="comp-dot" style="background:#39b8cf;"></span>
+                <span class="comp-name">Rak &amp; Lemari</span>
+              </div>
+              <span class="comp-val">45 unit <small>(12,97%)</small></span>
+            </div>
+            <span class="bar-track"><span class="bar-fill" style="width:12.97%;background:#39b8cf;"></span></span>
+          </div>
+
+          <div class="comp-row">
+            <div class="comp-top">
+              <div class="comp-left">
+                <span class="comp-dot" style="background:#003e5c;"></span>
+                <span class="comp-name">Kebersihan &amp; Lain-lain (termasuk Penyimpanan)</span>
+              </div>
+              <span class="comp-val">173 unit <small>(49,86%)</small></span>
+            </div>
+            <span class="bar-track"><span class="bar-fill" style="width:49.86%;background:#003e5c;"></span></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 2: Biaya Operasional GA -->
+    <section class="card ops-card" aria-label="Biaya Operasional GA">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>
+        </span>
+        <div>
+          <h2>Biaya Operasional GA</h2>
+          <p>Realisasi pengeluaran operasional pendukung kegiatan kantor</p>
+        </div>
+      </div>
+
+      <div class="ops-grid">
+        <div class="ops-item">
+          <div class="ops-top">
+            <span class="ops-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+            </span>
+            <span class="ops-title">Rumah Tangga, Kebersihan, Keamanan</span>
+          </div>
+          <div class="ops-amount">Rp 4.207.524</div>
+          <span class="bar-track"><span class="bar-fill" style="width:18.00%;background:#39b8cf;"></span></span>
+          <div class="ops-meta">
+            <span>Porsi dari total biaya</span>
+            <strong>18,00%</strong>
+          </div>
+        </div>
+
+        <div class="ops-item">
+          <div class="ops-top">
+            <span class="ops-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <span class="ops-title">Beban ATK (Alat Tulis Kantor)</span>
+          </div>
+          <div class="ops-amount">Rp 16.678.950</div>
+          <span class="bar-track"><span class="bar-fill" style="width:71.36%;background:#003e5c;"></span></span>
+          <div class="ops-meta">
+            <span>Porsi dari total biaya</span>
+            <strong>71,36%</strong>
+          </div>
+        </div>
+
+        <div class="ops-item">
+          <div class="ops-top">
+            <span class="ops-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+            </span>
+            <span class="ops-title">Beban Air Minum</span>
+          </div>
+          <div class="ops-amount">Rp 2.485.999</div>
+          <span class="bar-track"><span class="bar-fill" style="width:10.64%;background:#70defa;"></span></span>
+          <div class="ops-meta">
+            <span>Porsi dari total biaya</span>
+            <strong>10,64%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ops-total-bar">
+        <div class="ops-total-left">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#70defa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          <span>Total Biaya Operasional GA</span>
+        </div>
+        <div class="ops-total-val">Rp 23.372.473</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

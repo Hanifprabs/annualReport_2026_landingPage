@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pengembangan Sistem · IT 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --navy-dark: #002c44;
+      --teal: #005b7c;
+      --blue: #0878b3;
+      --aqua: #70defa;
+      --mint-bg: #dff7f0;
+      --mint-text: #0c6b53;
+      --sky-bg: #e1f4fa;
+      --sky-text: #07597c;
+      --amber-bg: #fef3dc;
+      --amber-text: #8a5a00;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 56px;
+      line-height: 1.48;
+    }
+
+    .page {
+      width: min(100%, 1400px);
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Hero banner (IT dark theme) */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 60% 140% at 90% 45%, rgba(16, 146, 184, 0.42), transparent 65%),
+        linear-gradient(125deg, #002337 0%, #003b57 58%, #045b79 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 35, 55, 0.22);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-stat {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9be7fb;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #d4f1f9;
+      max-width: 64ch;
+    }
+
+    .banner-stat {
+      text-align: right;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(112, 222, 250, 0.28);
+      backdrop-filter: blur(8px);
+      flex: none;
+    }
+
+    .banner-stat strong {
+      display: block;
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      line-height: 1;
+      color: #70defa;
+      letter-spacing: -0.03em;
+    }
+
+    .banner-stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #d4f1f9;
+      white-space: nowrap;
+    }
+
+    /* 3D Curved Cylindrical Carousel Showcase */
+    .carousel-shell {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      padding: 4px 0 8px;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(518px, 64vh, 560px);
+      perspective: 1400px;
+      perspective-origin: 50% 48%;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse 68% 65% at 50% 52%, rgba(255, 255, 255, 0.72) 0%, rgba(225, 244, 251, 0.22) 60%, transparent 100%);
+    }
+
+    .carousel-stage::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      width: min(92%, 1060px);
+      height: 150px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 62, 92, 0.09) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .carousel-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .carousel-stage.is-dragging .sys-card {
+      cursor: grabbing;
+    }
+
+    .carousel-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .carousel-stage .sys-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(290px, 78vw, 430px);
+      min-height: 468px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 73, 100, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0, 44, 68, 0.12);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      animation: none;
+      transition: box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .carousel-stage .sys-shot {
+      flex: none;
+      aspect-ratio: 16 / 8.2;
+    }
+
+    .carousel-stage .sys-card.is-center {
+      border-color: rgba(8, 120, 179, 0.42);
+      box-shadow:
+        0 28px 60px rgba(0, 44, 68, 0.18),
+        0 0 0 1px rgba(112, 222, 250, 0.45);
+    }
+
+    .carousel-stage .sys-card.is-center:hover {
+      box-shadow:
+        0 32px 68px rgba(0, 44, 68, 0.23),
+        0 0 0 1.5px rgba(8, 120, 179, 0.45);
+    }
+
+    .carousel-stage .sys-card .card-detail-cta {
+      opacity: 0;
+      transform: translateX(-4px);
+    }
+
+    .carousel-stage .sys-card.is-center .card-detail-cta,
+    .carousel-stage .sys-card.is-center:focus-within .card-detail-cta {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .carousel-stage .sys-card.is-clickable {
+      cursor: pointer;
+    }
+
+    /* Curved orbital arc bar beneath active card (inspired by Mathias Adolfsson) */
+    .carousel-arc-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: -10px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .carousel-arc {
+      width: min(260px, 60vw);
+      height: 22px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .car-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 73, 100, 0.18);
+      background: #ffffff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 44, 68, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .car-arrow:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 10px 24px rgba(0, 44, 68, 0.2);
+      transform: scale(1.06);
+    }
+
+    .car-arrow:active {
+      transform: scale(0.96);
+    }
+
+    .car-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 73, 100, 0.1);
+      box-shadow: 0 6px 18px rgba(0, 44, 68, 0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .car-dot {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .car-dot:hover {
+      color: var(--navy);
+      background: rgba(8, 120, 179, 0.08);
+    }
+
+    .car-dot.is-active {
+      background: linear-gradient(135deg, #003e5c 0%, #0878b3 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(8, 120, 179, 0.3);
+    }
+
+    .car-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sys-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 56, 80, 0.065);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sys-card:nth-child(2) { animation-delay: 0.08s; }
+    .sys-card:nth-child(3) { animation-delay: 0.16s; }
+
+    .sys-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px rgba(0, 56, 80, 0.12);
+    }
+
+    .sys-card.is-clickable {
+      cursor: pointer;
+    }
+
+    .sys-card.is-clickable:hover {
+      border-color: rgba(8, 120, 179, 0.45);
+      box-shadow: 0 24px 48px rgba(0, 73, 100, 0.18);
+    }
+
+    .card-detail-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #004964;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sys-card.is-clickable:hover .card-detail-cta,
+    .sys-card.is-clickable:focus-within .card-detail-cta {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .card-detail-cta:hover {
+      background: #0878b3;
+    }
+
+    .sys-shot {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      background: #eaf5fa;
+      border: 0;
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+    }
+
+    .sys-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sys-shot:hover img {
+      transform: scale(1.04);
+    }
+
+    .shot-zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(0, 35, 55, 0.78);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .sys-shot:hover .shot-zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sys-body {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .sys-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sys-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .status-deploy {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .status-review {
+      background: var(--sky-bg);
+      color: var(--sky-text);
+    }
+
+    .status-dev {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .sys-body h2 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .sys-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .feature-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: #24475a;
+      line-height: 1.45;
+    }
+
+    .feat-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #e1f4fa;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-top: 1px;
+    }
+
+    .sys-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 73, 100, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .sys-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .sys-link:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .meta-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f8fc;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Roadmap Section from PDF page 13 */
+    .roadmap-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(20px, 2.4vw, 28px);
+      box-shadow: 0 12px 28px rgba(0, 56, 80, 0.055);
+      display: grid;
+      gap: 16px;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+
+    .rm-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rm-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #003e5c 0%, #076c8b 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .rm-head h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .rm-head p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .rm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rm-item {
+      background: linear-gradient(145deg, #f4fafd 0%, #e9f5fa 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .rm-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .rm-item h3 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .rm-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .rm-item small {
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .source-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Lightbox modal for zooming screenshots during presentation */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 22, 36, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-inner {
+      position: relative;
+      max-width: min(95vw, 1360px);
+      max-height: 90svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-inner img {
+      max-width: 100%;
+      max-height: 80svh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #ffffff;
+    }
+
+    .lb-cap {
+      color: #e4f8fd;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 44, 68, 0.75);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .lb-close:hover {
+      background: #0b7ea5;
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 1120px) {
+      .systems-grid {
+        grid-template-columns: 1fr;
+      }
+      .sys-shot {
+        aspect-ratio: 16 / 8;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .banner-stat {
+        text-align: left;
+      }
+      .rm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" href="./index.html#proyek-it-q3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Sorotan IT
+      </a>
+      <a class="nav-pill next" href="./index.html#management-analytics">
+        Management Analytics
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; IT 2026</div>
+        <h1>Pengembangan Sistem 2026</h1>
+        <p>Tiga platform digital utama yang dikembangkan PT Megah Dinar Calakan untuk memperkuat kehadiran publik, operasional SDM, dan pemantauan kinerja perusahaan.</p>
+      </div>
+      <div class="banner-stat">
+        <strong>90%</strong>
+        <span>Capaian Pengembangan Sistem</span>
+      </div>
+    </header>
+
+    <!-- 3D Rotating System Showcase Carousel -->
+    <section class="carousel-shell" aria-label="Tiga sistem yang telah dikembangkan MEDEVIS 2026">
+      <div class="carousel-stage" id="sys-stage" tabindex="0" aria-roledescription="carousel" aria-label="Geser atau putar kartu sistem">
+        <div class="carousel-ring" id="sys-ring">
+          <!-- Card 1: Website Portal Publik & Admin -->
+          <article class="sys-card is-clickable" data-index="0" data-href="./detail-web-portal.html" role="link" tabindex="0" aria-label="Buka detail Website Portal Publik dan Admin">
+            <a class="sys-shot" href="./detail-web-portal.html" style="cursor:pointer;" draggable="false">
+              <img src="./assets/sistem-web-portal.webp" alt="Tampilan Website Portal Publik MEDEVIS" loading="eager" draggable="false" />
+              <span class="shot-zoom-hint">
+                Lihat Detail
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+
+            <div class="sys-body">
+              <div class="sys-top">
+                <span class="sys-num">Sistem 01 / 03</span>
+              </div>
+
+              <h2>Website Portal Publik dan Admin</h2>
+
+              <ul class="feature-list">
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Profil, produk, katalog, berita &amp; karier.</span>
+                </li>
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Portal Admin: produk, e-katalog &amp; <i>inquiry</i>.</span>
+                </li>
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Penawaran medis &amp; E-Katalog LKPP.</span>
+                </li>
+              </ul>
+
+              <div class="sys-foot">
+                <a class="sys-link" href="https://medevis-web.vercel.app/#/" target="_blank" rel="noopener noreferrer" draggable="false">
+                  medevis-web.vercel.app
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a class="card-detail-cta" href="./detail-web-portal.html" draggable="false">
+                  Detail
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Human Resource Information System (HRIS) -->
+          <article class="sys-card is-clickable" data-index="1" data-href="./detail-hris.html" role="link" tabindex="0" aria-label="Buka detail Human Resource Information System">
+            <a class="sys-shot" href="./detail-hris.html" style="cursor:pointer;" draggable="false">
+              <img src="./assets/sistem-hris.webp" alt="Tampilan Dashboard Admin MEDEVIS HRIS" loading="eager" draggable="false" />
+              <span class="shot-zoom-hint">
+                Lihat Detail
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+
+            <div class="sys-body">
+              <div class="sys-top">
+                <span class="sys-num">Sistem 02 / 03</span>
+              </div>
+
+              <h2>Human Resource Information System</h2>
+
+              <ul class="feature-list">
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Absensi real-time karyawan &amp; MagangHub.</span>
+                </li>
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><i>Payroll</i>, <i>reimbursement</i> &amp; slip gaji digital.</span>
+                </li>
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Lembur, izin, cuti &amp; rekap laporan HR.</span>
+                </li>
+              </ul>
+
+              <div class="sys-foot">
+                <a class="sys-link" href="https://hris.medevis.id/admin" target="_blank" rel="noopener noreferrer" draggable="false">
+                  hris.medevis.id/admin
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a class="card-detail-cta" href="./detail-hris.html" draggable="false">
+                  Detail
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Management System -->
+          <article class="sys-card is-clickable" data-index="2" data-href="./detail-management-system.html" role="link" tabindex="0" aria-label="Buka detail Management System">
+            <a class="sys-shot" href="./detail-management-system.html" style="cursor:pointer;" draggable="false">
+              <img src="./assets/sistem-management.webp" alt="Tampilan MDC Performance Management System" loading="eager" draggable="false" />
+              <span class="shot-zoom-hint">
+                Lihat Detail
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+
+            <div class="sys-body">
+              <div class="sys-top">
+                <span class="sys-num">Sistem 03 / 03</span>
+              </div>
+
+              <h2>Management System</h2>
+
+              <ul class="feature-list">
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Manajemen tugas (<i>work plan</i>) &amp; laporan kerja.</span>
+                </li>
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Pemantauan target &amp; KPI lintas divisi.</span>
+                </li>
+                <li>
+                  <span class="feat-dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span>Dashboard eksekutif &amp; evaluasi performa.</span>
+                </li>
+              </ul>
+
+              <div class="sys-foot">
+                <span style="font-weight:600;color:#004964;">One Integrated System</span>
+                <a class="card-detail-cta" href="./detail-management-system.html" draggable="false">
+                  Detail
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Curved rotation arc & navigation -->
+      <div class="carousel-arc-wrap">
+        <svg class="carousel-arc" viewBox="0 0 260 22" fill="none" aria-hidden="true">
+          <path d="M 10 20 Q 130 -6 250 20" stroke="rgba(0, 73, 100, 0.16)" stroke-width="2" stroke-linecap="round" />
+          <path id="car-arc-active" d="M 10 20 Q 130 -6 250 20" stroke="#0878b3" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+
+        <div class="carousel-controls">
+          <button type="button" class="car-arrow" id="car-prev" aria-label="Sistem sebelumnya">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="car-dots" role="tablist" aria-label="Pilih sistem">
+            <button type="button" class="car-dot" data-go="0" role="tab" aria-selected="false">01</button>
+            <button type="button" class="car-dot is-active" data-go="1" role="tab" aria-selected="true">02</button>
+            <button type="button" class="car-dot" data-go="2" role="tab" aria-selected="false">03</button>
+          </div>
+
+          <button type="button" class="car-arrow" id="car-next" aria-label="Sistem berikutnya">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <span class="car-hint">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>
+          Geser, scroll, atau klik kartu samping untuk memutar
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar sistem">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Tutup pratinjau">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap" class="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbClose = document.getElementById('lb-close');
+
+      function closeLb() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+      });
+
+      // --- 3D Curved Cylindrical Rotating Carousel ---
+      const stage = document.getElementById('sys-stage');
+      const cards = Array.from(stage.querySelectorAll('.sys-card'));
+      const dots = Array.from(document.querySelectorAll('.car-dot'));
+      const prevBtn = document.getElementById('car-prev');
+      const nextBtn = document.getElementById('car-next');
+      const arcActive = document.getElementById('car-arc-active');
+
+      const N = cards.length;
+      const arcLen = arcActive ? arcActive.getTotalLength() : 0;
+      if (arcActive) {
+        arcActive.style.strokeDasharray = `${arcLen * 0.34} ${arcLen}`;
+      }
+
+      // Start with System 02 (HRIS) centered so 01 curves on the left and 03 curves on the right!
+      let current = 1;
+      let target = 1;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartTarget = 0;
+      let dragDistance = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let velocity = 0;
+      let rafId = null;
+      let wheelLock = null;
+
+      function mod(n, m) {
+        return ((n % m) + m) % m;
+      }
+
+      function shortestOffset(index, pos) {
+        let diff = mod(index - pos, N);
+        if (diff > N / 2) diff -= N;
+        return diff;
+      }
+
+      function getLayoutMetrics() {
+        const w = stage.clientWidth || window.innerWidth;
+        if (w < 640) {
+          return { xStep: w * 0.72, zDepth: 115, rotDeg: 28, arcDrop: 12 };
+        }
+        if (w < 1040) {
+          return { xStep: w * 0.44, zDepth: 135, rotDeg: 30, arcDrop: 14 };
+        }
+        return { xStep: Math.min(440, w * 0.34), zDepth: 150, rotDeg: 32, arcDrop: 14 };
+      }
+
+      function render() {
+        const { xStep, zDepth, rotDeg, arcDrop } = getLayoutMetrics();
+        const activeIdx = mod(Math.round(current), N);
+
+        cards.forEach((card, i) => {
+          const offset = shortestOffset(i, current);
+          const absOff = Math.abs(offset);
+          const rad = offset * (rotDeg * Math.PI / 180);
+
+          // Concave panoramic cylinder arc curving smoothly around the viewer
+          const x = Math.sin(rad) * (xStep * 1.85);
+          const z = (1 - Math.cos(rad)) * 120 - absOff * zDepth;
+          const y = (1 - Math.cos(rad)) * arcDrop;
+          const rotateY = -offset * rotDeg;
+          const scale = Math.max(0.76, 1 - absOff * 0.14);
+          const opacity = Math.max(0.45, 1 - absOff * 0.32);
+          const zIndex = Math.round(100 - absOff * 30);
+
+          card.style.transform =
+            `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(zIndex);
+
+          const isCenter = absOff < 0.28;
+          card.classList.toggle('is-center', isCenter);
+        });
+
+        // Update curved arc progress indicator
+        if (arcActive) {
+          const norm = mod(current, N) / N;
+          const travel = arcLen * 0.66;
+          arcActive.style.strokeDashoffset = `${-(norm * travel)}`;
+        }
+
+        dots.forEach((dot, i) => {
+          const active = i === activeIdx;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      function tick() {
+        const diff = target - current;
+        current += diff * (isDragging ? 0.28 : 0.12);
+        render();
+
+        if (!isDragging && Math.abs(diff) < 0.001) {
+          current = target;
+          render();
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function kick() {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function rotateTo(index) {
+        const diff = shortestOffset(index, target);
+        target += diff;
+        kick();
+      }
+
+      // Pointer drag (mouse + touch)
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartTarget = target;
+        dragDistance = 0;
+        lastX = e.clientX;
+        lastTime = performance.now();
+        velocity = 0;
+        stage.classList.add('is-dragging');
+        kick();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        dragDistance = Math.max(dragDistance, Math.abs(dx));
+        const now = performance.now();
+        const dt = Math.max(8, now - lastTime);
+        velocity = (e.clientX - lastX) / dt;
+        lastX = e.clientX;
+        lastTime = now;
+
+        const sensitivity = Math.max(240, stage.clientWidth * 0.34);
+        target = dragStartTarget - dx / sensitivity;
+        kick();
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove('is-dragging');
+        // Apply inertial momentum and snap to nearest card
+        const momentum = -velocity * 0.32;
+        target = Math.round(target + momentum);
+        kick();
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // Card clicks: side card rotates to center; center card opens detail page
+      cards.forEach((card, i) => {
+        const href = card.getAttribute('data-href');
+
+        card.addEventListener('click', (e) => {
+          if (dragDistance > 8) {
+            e.preventDefault();
+            return;
+          }
+          const offset = Math.abs(shortestOffset(i, current));
+          if (offset >= 0.28) {
+            // Rotate this card smoothly to center instead of navigating
+            e.preventDefault();
+            rotateTo(i);
+            return;
+          }
+          if (e.target.closest('a')) return;
+          window.location.href = href;
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const offset = Math.abs(shortestOffset(i, current));
+            if (offset >= 0.28) rotateTo(i);
+            else window.location.href = href;
+          }
+        });
+      });
+
+      // Prevent links from firing after a drag gesture
+      stage.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (dragDistance > 8) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+      });
+
+      // Buttons & dots
+      prevBtn.addEventListener('click', () => {
+        target = Math.round(target) - 1;
+        kick();
+      });
+      nextBtn.addEventListener('click', () => {
+        target = Math.round(target) + 1;
+        kick();
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          rotateTo(Number(dot.getAttribute('data-go')));
+        });
+      });
+
+      // Trackpad horizontal scroll or Shift+wheel rotates smoothly
+      stage.addEventListener('wheel', (e) => {
+        const useDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (!useDelta) return;
+        e.preventDefault();
+        target += useDelta / 520;
+        kick();
+        clearTimeout(wheelLock);
+        wheelLock = setTimeout(() => {
+          target = Math.round(target);
+          kick();
+        }, 160);
+      }, { passive: false });
+
+      // Keyboard arrows
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          target = Math.round(target) - 1;
+          kick();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          target = Math.round(target) + 1;
+          kick();
+        }
+      });
+
+      window.addEventListener('resize', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

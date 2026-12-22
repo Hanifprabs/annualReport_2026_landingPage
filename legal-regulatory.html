@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legal &amp; Regulatory Affairs 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --blue: #0878b3;
+      --aqua: #5ccfe0;
+      --mint-bg: #dff7f0;
+      --mint-text: #0c6b53;
+      --sky-bg: #e1f4fa;
+      --sky-text: #07597c;
+      --amber-bg: #fef3dc;
+      --amber-text: #8a5a00;
+      --coral-bg: #ffebe6;
+      --coral-text: #9c2c18;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 56px;
+      line-height: 1.48;
+    }
+
+    .page {
+      width: min(100%, 1400px);
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+    .nav-pill.next:hover { transform: translateX(2px); }
+
+    /* Quick section jump pills */
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .jump-bar a {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 73, 100, 0.12);
+      color: var(--teal);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .jump-bar a:hover,
+    .jump-bar a.is-active {
+      background: #004964;
+      color: #ffffff;
+      border-color: #004964;
+    }
+
+    .card[hidden] {
+      display: none !important;
+    }
+
+    /* Hero Banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 60% 140% at 90% 45%, rgba(16, 146, 184, 0.42), transparent 65%),
+        linear-gradient(125deg, #002e47 0%, #004c6d 56%, #076c8b 100%);
+      color: #ffffff;
+      display: grid;
+      gap: 18px;
+      box-shadow: 0 18px 36px rgba(0, 46, 71, 0.18);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 18% center / 42% auto no-repeat;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .banner-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9be7fb;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner-sub {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: #d4f1f9;
+      max-width: 68ch;
+    }
+
+    .banner-date {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(112, 222, 250, 0.28);
+      color: #d4f1f9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .portfolio-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .port-box {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(112, 222, 250, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .port-box strong {
+      display: block;
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+      color: #70defa;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .port-box span {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .port-box small {
+      display: block;
+      font-size: 0.74rem;
+      color: #c8ecf7;
+      margin-top: 2px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(20px, 2.4vw, 28px);
+      box-shadow: 0 14px 32px rgba(0, 56, 80, 0.06);
+      display: grid;
+      gap: 18px;
+      scroll-margin-top: 20px;
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e1f4fa 0%, #c8ecf8 100%);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .card-head h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .card-head p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-sky { background: var(--sky-bg); color: var(--sky-text); }
+    .badge-mint { background: var(--mint-bg); color: var(--mint-text); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-coral { background: var(--coral-bg); color: var(--coral-text); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-box {
+      background: linear-gradient(145deg, #f6fbfd 0%, #eaf6fb 100%);
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-box span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 3px;
+    }
+
+    .mini-box small {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(0, 73, 100, 0.09);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 13px;
+      background: #eaf6fb;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 13px;
+      border-top: 1px solid rgba(0, 73, 100, 0.07);
+      color: #214456;
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: #f6fbfd;
+    }
+
+    .note-strip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f4fafd;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .note-strip b {
+      color: var(--navy);
+    }
+
+    /* KFA Donut & Bars */
+    .kfa-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 156px;
+      height: 156px;
+    }
+
+    .donut-box svg {
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+      display: block;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .donut-center strong {
+      font-size: 1.65rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .donut-center small {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .kfa-bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .kfa-row {
+      background: #f6fbfd;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 13px;
+      padding: 12px 15px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .kfa-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .kfa-row small {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 73, 100, 0.09);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Corporate lists */
+    .doc-col {
+      background: #f6fbfd;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      border-radius: 15px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .doc-col h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .doc-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: #214456;
+    }
+
+    .doc-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .doc-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* Budget bars */
+    .budget-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .budget-item {
+      display: grid;
+      gap: 5px;
+    }
+
+    .budget-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .budget-meta span { font-weight: 600; color: var(--navy); }
+    .budget-meta b { color: var(--teal); font-variant-numeric: tabular-nums; }
+
+    /* Roadmap phases */
+    .phase-card {
+      background: linear-gradient(155deg, #f6fbfd 0%, #eaf6fb 100%);
+      border: 1px solid rgba(0, 73, 100, 0.09);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .phase-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .phase-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .phase-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .decision-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .decision-pill {
+      background: linear-gradient(125deg, #003e5c 0%, #076c8b 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 1020px) {
+      .portfolio-strip,
+      .grid-2,
+      .grid-3,
+      .mini-stats,
+      .decision-strip {
+        grid-template-columns: 1fr;
+      }
+      .kfa-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a class="nav-pill back" id="back-link" href="./index.html#proyek-legal-q1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Sorotan Legal
+      </a>
+
+      <nav class="jump-bar" aria-label="Navigasi bagian Legal &amp; RA">
+        <a href="#ra">AKL &amp; Pipeline</a>
+        <a href="#kfa">Katalog KFA</a>
+        <a href="#korporat">Korporat &amp; Arsip</a>
+        <a href="#anggaran">Anggaran</a>
+        <a href="#beban-roadmap">SDM &amp; Roadmap 2027</a>
+      </nav>
+
+      <a class="nav-pill next" href="./index.html#proyek-it">
+        Sorotan IT
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero Banner + Dynamic Section Highlights -->
+    <header class="banner">
+      <div class="banner-top">
+        <div>
+          <div class="eyebrow" id="hero-eyebrow">PT MEGAH DINAR CALAKAN &nbsp;·&nbsp; LEGAL &amp; REGULATORY AFFAIRS</div>
+          <h1 id="hero-title">Evaluasi &amp; Database Legal 2026</h1>
+          <p class="banner-sub" id="hero-sub">Ringkasan kinerja departemen Legal &amp; Regulatory Affairs sepanjang tahun 2026.</p>
+        </div>
+        <span class="banner-date">Update Desember 2026</span>
+      </div>
+
+      <div class="portfolio-strip" id="hero-strip">
+        <div class="port-box">
+          <strong>76 AKL</strong>
+          <span>Portofolio Izin Edar</span>
+          <small>17 jatuh tempo pada 2027 (83% China)</small>
+        </div>
+        <div class="port-box">
+          <strong>1.165</strong>
+          <span>Item Katalog KFA</span>
+          <small>277 W&amp;A · 888 Trauma</small>
+        </div>
+        <div class="port-box">
+          <strong>182</strong>
+          <span>Berkas Arsip Legal</span>
+          <small>61 aktif · 107 inaktif · 14 belum berlabel</small>
+        </div>
+        <div class="port-box">
+          <strong>46 PKS</strong>
+          <span>Report Perjanjian</span>
+          <small>16 aktif · 26 berakhir · 4 done · 23 baru 2026</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Realisasi & Pipeline RA -->
+    <section class="card" id="ra">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h2>Realisasi &amp; Pipeline Regulatory Affairs 2026</h2>
+            <p>Penerbitan izin edar AKL (Agu–Des 2026) dan pengajuan aktif di Kemenkes per 22 Desember 2026</p>
+          </div>
+        </div>
+        <span class="badge badge-mint">15 AKL Terbit · 6 Aktif Kemenkes</span>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-box">
+          <strong>15 AKL</strong>
+          <span>Total Izin Edar Terbit</span>
+          <small>Periode Agu–Des 2026 (12 selesai s.d. 22 Des)</small>
+        </div>
+        <div class="mini-box">
+          <strong>8 AKL</strong>
+          <span>Puncak di Oktober 2026</span>
+          <small>5 Tianjin, 2 Ruijin, YTQ-F</small>
+        </div>
+        <div class="mini-box">
+          <strong>17 AKL</strong>
+          <span>Jatuh Tempo 2027</span>
+          <small>Prioritas perpanjangan · 83% prinsipal China</small>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:0.95rem;margin-bottom:10px;">Rincian 15 Izin Edar AKL Terbit (Sep–Des 2026)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kelompok Produk</th>
+                  <th>Jml</th>
+                  <th>Nama / Tipe Produk</th>
+                  <th>Tanggal Terbit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Calcium Alginate</td><td><b>1</b></td><td>Calcium Alginate Dressing</td><td>3 Sep 2026</td></tr>
+                <tr><td>Medica PU</td><td><b>1</b></td><td>Medica PU (perpanjangan)</td><td>4 Sep 2026</td></tr>
+                <tr><td>Tianjin Osthyone</td><td><b>6</b></td><td>Bone Screw 1–3, Plate 1 &amp; 3, Posterior</td><td>20 Okt &amp; 18 Des 2026</td></tr>
+                <tr><td>Tourniquet</td><td><b>2</b></td><td>Tipe YTQ-F &amp; YTQ-G</td><td>20 Okt &amp; 14 Des 2026</td></tr>
+                <tr><td>Ruijin Medical Drill</td><td><b>2</b></td><td>Saw NM500 &amp; EM300</td><td>20 Okt &amp; 28 Okt 2026</td></tr>
+                <tr><td>Ruijin Medical Drill</td><td><b>1</b></td><td>Drill ND3511</td><td>14 Des 2026</td></tr>
+                <tr><td>Tianjin OBS</td><td><b>1</b></td><td>Ortho Bridge System</td><td>Tanda tangan Dirjen</td></tr>
+                <tr><td>Averroes</td><td><b>1</b></td><td>Uretal Stent</td><td>Tanda tangan Dirjen</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem;margin-bottom:10px;">6 Pengajuan AKL Aktif di Kemenkes (per 22 Des 2026)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Produk / Principal</th>
+                  <th>Tahapan</th>
+                  <th>Status 22 Des 2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><b>Osteoprime+ Knee</b></td><td>Evaluasi Kemenkes</td><td>Hari ke-9 dari 30 hari kerja</td></tr>
+                <tr><td>2</td><td><b>Osteoprime+ Hip</b></td><td>Evaluasi Kemenkes</td><td>Hari ke-9 dari 30 hari kerja</td></tr>
+                <tr><td>3</td><td><b>Biomedortho Trauma</b></td><td>Tambahan Data</td><td>Hari ke-2 dari 10 hari kerja</td></tr>
+                <tr><td>4</td><td><b>Biomedortho Hip</b></td><td>Evaluasi Kemenkes</td><td>Hari ke-2 dari 30 hari kerja</td></tr>
+                <tr><td>5</td><td><b>Eva System</b></td><td>Pengajuan saat Sistem Aktif</td><td>Dokumen telah dikirim</td></tr>
+                <tr><td>6</td><td><b>Nebula</b></td><td>Pra-Pengajuan</td><td>Menunggu meeting Zoom</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-strip" style="margin-top:10px;"><b>Pending di luar 6 aktif:</b> Ruijin EM100/NM100 menunggu PO; Powerbone menunggu keputusan OEM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Katalog KFA & E-Katalog -->
+    <section class="card" id="kfa">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </span>
+          <div>
+            <h2>Katalog KFA &amp; E-Katalog</h2>
+            <p>Distribusi status dari 1.165 item produk (277 W&amp;A + 888 Trauma) · 107 diajukan baru</p>
+          </div>
+        </div>
+        <span class="badge badge-amber">54,16% Perlu Tindak Lanjut</span>
+      </div>
+
+      <div class="kfa-layout">
+        <div class="donut-box" aria-label="Proporsi status katalog KFA">
+          <svg viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#e4f3f8" stroke-width="5.2" />
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#0878b3" stroke-width="5.2" stroke-dasharray="45.84 54.16" stroke-dashoffset="0" />
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#003e5c" stroke-width="5.2" stroke-dasharray="54.16 45.84" stroke-dashoffset="-45.84" />
+          </svg>
+          <div class="donut-center">
+            <strong>1.165</strong>
+            <small>Total Item KFA</small>
+          </div>
+        </div>
+
+        <div class="kfa-bars">
+          <div class="kfa-row">
+            <div class="kfa-row-top">
+              <span>Status Approval (45,84%)</span>
+              <span style="color:#0878b3;">534 item</span>
+            </div>
+            <div class="bar-track"><span class="bar-fill" style="width:45.84%;background:#0878b3;"></span></div>
+            <small>118 W&amp;A · 416 Trauma</small>
+          </div>
+
+          <div class="kfa-row">
+            <div class="kfa-row-top">
+              <span>Belum Selesai / Ditolak (54,16%)</span>
+              <span style="color:#003e5c;">631 item</span>
+            </div>
+            <div class="bar-track"><span class="bar-fill" style="width:54.16%;background:#003e5c;"></span></div>
+            <small>508 unready · 105 wait · 18 tolak (Sumber: Salinan LIST PRODUCT KFA)</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Legal & Administrasi Korporat + Database Drive -->
+    <section class="card" id="korporat">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/></svg>
+          </span>
+          <div>
+            <h2>Legal, Administrasi Korporat &amp; Database Google Drive</h2>
+            <p>Update periode Agu–Des 2026 (per 14 Desember 2026) serta rekap register Drive Kumpulan Link Legal</p>
+          </div>
+        </div>
+        <span class="badge badge-sky">8 Selesai · 8 Berjalan</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="doc-col">
+          <h3>Selesai / Diarsip <span class="badge badge-mint">8 Item</span></h3>
+          <ul class="doc-list">
+            <li><b>PT Asmed &amp; PT Asa:</b> PJB / PUP selesai.</li>
+            <li><b>PT PLDC &amp; PT ACL:</b> PKS &amp; SPD tuntas.</li>
+            <li><b>MDC–Medtech:</b> Pinjam pakai selesai.</li>
+            <li><b>PT GSM:</b> Dokumen SPD selesai.</li>
+            <li><b>RUPS &amp; Ruko:</b> Akta RUPS / SK &amp; IMB diarsip.</li>
+          </ul>
+        </div>
+
+        <div class="doc-col">
+          <h3>Dalam Proses / Follow-up <span class="badge badge-amber">8 Item</span></h3>
+          <ul class="doc-list">
+            <li><b>PT KRS &amp; PT IMEL:</b> Tunggu akta / tindak lanjut.</li>
+            <li><b>PKS GOP &amp; PT TMS:</b> Draf dikirim ke PIC.</li>
+            <li><b>MOU GSM &amp; PJB JMN:</b> Review ke Iza.</li>
+            <li><b>Peraturan Perusahaan:</b> Proses di manajemen.</li>
+            <li><b>Kosmetik Medica:</b> Pengajuan NKU baru.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Register / File Google Drive</th>
+              <th>Total Entri</th>
+              <th>Rincian Status / Komposisi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>LIST AKL/AKD EXPIRED DATE</b></td><td>102 produk</td><td>34 diperpanjang, 19 done, 17 tidak diperpanjang, 9 baru</td></tr>
+            <tr><td><b>Salinan LIST PRODUCT KFA</b></td><td>1.165 item</td><td>534 approval, 508 unready, 105 wait, 18 tolak</td></tr>
+            <tr><td><b>arsip dokumen legal.xlsx</b></td><td>182 berkas</td><td>61 aktif, 107 inaktif, 14 belum berlabel</td></tr>
+            <tr><td><b>NOMOR SURAT MEDICA</b></td><td>23 PKS 2026</td><td>20 PKS 2025 · 50 SPD · 15 surat lain-lain</td></tr>
+            <tr><td><b>REPORT PERJANJIAN KERJASAMA</b></td><td>46 PKS</td><td>16 aktif, 26 berakhir, 4 done</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Realisasi Anggaran Legalitas -->
+    <section class="card" id="anggaran">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>
+          </span>
+          <div>
+            <h2>Realisasi Anggaran Legalitas (Jan–Nov 2026)</h2>
+            <p>Total Beban Legalitas tercatat Rp 128,69 Juta · 54,2% terserap untuk aset &amp; operasional non-perizinan produk</p>
+          </div>
+        </div>
+        <span class="badge badge-sky">Total: Rp 128,69 Juta</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="budget-list">
+          <div class="budget-item">
+            <div class="budget-meta"><span>PNBP / BPN Perizinan &amp; Merek</span><b>Rp 58,9 jt (45,8%)</b></div>
+            <div class="bar-track"><span class="bar-fill" style="width:45.8%;background:#003e5c;"></span></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-meta"><span>Sertifikat Bangunan &amp; Ruko</span><b>Rp 32,9 jt (25,6%)</b></div>
+            <div class="bar-track"><span class="bar-fill" style="width:25.6%;background:#0878b3;"></span></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-meta"><span>Aset Kendaraan (BPKB / Mutasi)</span><b>Rp 16,1 jt (12,5%)</b></div>
+            <div class="bar-track"><span class="bar-fill" style="width:12.5%;background:#39b8cf;"></span></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-meta"><span>Akta, Notaris &amp; Koperasi</span><b>Rp 13,0 jt (10,1%)</b></div>
+            <div class="bar-track"><span class="bar-fill" style="width:10.1%;background:#5ccfe0;"></span></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-meta"><span>Operasional &amp; Penerjemah</span><b>Rp 7,7 jt (6,0%)</b></div>
+            <div class="bar-track"><span class="bar-fill" style="width:6.0%;background:#9be4f3;"></span></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th>Total (Rp)</th>
+                <th>Pengeluaran Terbesar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Februari (Tertinggi)</b></td><td>36.900.000</td><td>Sertifikat bangunan Yuniasih (Rp 25 jt)</td></tr>
+              <tr><td><b>September (Ke-2)</b></td><td>26.585.800</td><td>Balik nama Mitsubishi (Rp 10,2 jt) &amp; 5 PNBP</td></tr>
+              <tr><td>Juni</td><td>12.841.572</td><td>Urus koperasi (Rp 5 jt) &amp; PNBP Merek</td></tr>
+              <tr><td>Oktober</td><td>11.977.550</td><td>PNBP Reaming Drill, YTQ-G, Ortho Bridge</td></tr>
+              <tr><td>April</td><td>7.700.000</td><td>PNBP Hip &amp; Knee Prostheses</td></tr>
+              <tr><td>Agu / Jul / Jan</td><td>6,5–6,8 jt</td><td>PNBP AKL, ED Powerbone &amp; Mutasi</td></tr>
+              <tr><td>Nov / Mei / Mar</td><td>0,5–6,2 jt</td><td>PNBP Averroes &amp; Bone Locking Plates</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Beban Kerja, Kendala & Peta Jalan 2027 -->
+    <section class="card" id="beban-roadmap">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="card-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div>
+            <h2>Analisis Beban Kerja, Kebutuhan SDM &amp; Peta Jalan 2027</h2>
+            <p>8 kendala struktural teridentifikasi (3/8 pada kontrak &amp; legalitas) · Rekomendasi minimal 1 staf tambahan (BPS 7/2026)</p>
+          </div>
+        </div>
+        <span class="badge badge-coral">Kapasitas: 1 Staf · 4 Fungsi</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fungsi yang Dirangkap</th>
+              <th>Kategori</th>
+              <th>Beban Tercatat (DB + Log)</th>
+              <th>Dampak pada Kinerja</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Regulatory Affairs (RA)</b></td><td>Fungsi inti</td><td>76 AKL (12 terbit, 17 exp 2027)</td><td>Fokus verifikasi teknis padat</td></tr>
+            <tr><td><b>Legal &amp; Kontrak</b></td><td>Fungsi inti</td><td>46 PKS · 23 nomor PKS 2026</td><td>Review menyeluruh tertunda</td></tr>
+            <tr><td><b>INAPROC &amp; KFA</b></td><td>Non-inti (Admin)</td><td>1.165 SKU (107 ajuan baru)</td><td>Menyita waktu &amp; pecah fokus</td></tr>
+            <tr><td><b>Arsip &amp; Korporat</b></td><td>Pendukung</td><td>182 arsip, RUPS, merek, ruko</td><td>SOP &amp; arsip sulit dirampungkan</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="phase-card">
+          <span class="phase-tag">Fase 1 · Q1–Q2 2027 (3 Inisiatif)</span>
+          <h3>Prioritas 1: Fondasi Sistem</h3>
+          <p>Finalisasi SOP Legal &amp; RA, rekrutmen minimal 1 Staff Admin/Teknis Legal &amp; RA, serta pengalihan bertahap INAPROC/KFA (BPS No. 7/2026).</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-tag">Fase 2 · Q2–Q3 2027 (2 Inisiatif)</span>
+          <h3>Prioritas 2: Mitigasi Risiko</h3>
+          <p>Tuntaskan review perjanjian eksternal, penataan arsip kontrak terpusat (182 berkas), dan pembaruan alamat legalitas Merek.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-tag">Fase 3 · Q3–Q4 2027 (2 Inisiatif)</span>
+          <h3>Prioritas 3: Penguatan Kepatuhan</h3>
+          <p>Bangun mekanisme legal advisory terstruktur bersama SPV, tetapkan alur eskalasi, evaluasi KPI berkala, dan audit akhir tahun.</p>
+        </div>
+      </div>
+
+      <div class="decision-strip">
+        <div class="decision-pill">SAHKAN SOP LEGAL &amp; RA (Q1 2027)</div>
+        <div class="decision-pill">SETUJUI MIN. 1 STAF TAMBAHAN</div>
+        <div class="decision-pill">TETAPKAN BASELINE KPI 2027</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const VIEWS = {
+        ra: {
+          from: 'proyek-legal-q1',
+          eyebrow: 'LEGAL & RA · 01 / 04 · REGULATORY AFFAIRS',
+          title: 'Realisasi & Pipeline AKL 2026',
+          sub: 'Penerbitan izin edar AKL periode Agu–Des 2026 serta pengajuan aktif di Kemenkes per 22 Desember 2026.',
+          stats: [
+            ['15 AKL', 'Izin Edar Terbit', 'Periode Agu–Des 2026 (12 selesai s.d. 22 Des)'],
+            ['8 AKL', 'Puncak Oktober 2026', '5 Tianjin, 2 Ruijin, YTQ-F'],
+            ['6 Aktif', 'Pipeline Kemenkes', 'Evaluasi, tambahan data & pra-pengajuan'],
+            ['17 AKL', 'Jatuh Tempo 2027', 'Dari 76 portofolio · 83% prinsipal China']
+          ]
+        },
+        kfa: {
+          from: 'proyek-legal-q2',
+          eyebrow: 'LEGAL & RA · 02 / 04 · E-KATALOG',
+          title: 'Katalog KFA & E-Katalog',
+          sub: 'Distribusi status 1.165 item produk katalog KFA (277 W&A + 888 Trauma) dari database Salinan LIST PRODUCT KFA.',
+          stats: [
+            ['1.165', 'Total Item KFA', '277 W&A · 888 Trauma'],
+            ['534', 'Status Approval (45,84%)', '118 W&A · 416 Trauma'],
+            ['631', 'Perlu Tindak Lanjut (54,16%)', '508 unready · 105 wait · 18 tolak'],
+            ['107', 'Ajuan Baru 2026', 'Pengajuan katalog tambahan']
+          ]
+        },
+        korporat: {
+          from: 'proyek-legal-q3',
+          eyebrow: 'LEGAL & RA · 03 / 04 · KORPORAT & ARSIP',
+          title: 'Legal & Administrasi Korporat',
+          sub: 'Status penyelesaian dokumen korporat Agu–Des 2026 serta rekapitulasi register Google Drive Kumpulan Link Legal.',
+          stats: [
+            ['182', 'Berkas Arsip Legal', '61 aktif · 107 inaktif · 14 belum berlabel'],
+            ['46 PKS', 'Report Perjanjian', '16 aktif · 26 berakhir · 4 done'],
+            ['23 PKS', 'Nomor Surat PKS 2026', '20 PKS 2025 · 50 SPD · 15 surat lain'],
+            ['8 / 8', 'Selesai vs Berjalan', 'Update status per 14 Desember 2026']
+          ]
+        },
+        anggaran: {
+          from: 'proyek-legal-q4',
+          eyebrow: 'LEGAL & RA · 04 / 04 · ANGGARAN LEGALITAS',
+          title: 'Realisasi Beban Legalitas 2026',
+          sub: 'Realisasi anggaran perizinan, merek, sertifikat bangunan/kendaraan, akta notaris, dan operasional periode Jan–Nov 2026.',
+          stats: [
+            ['Rp 128,69 Jt', 'Total Beban Legalitas', 'Realisasi Jan–Nov 2026'],
+            ['Rp 58,9 Jt', 'PNBP / BPN & Merek', '45,8% dari total anggaran'],
+            ['54,2%', 'Aset & Ops Non-Produk', 'Bangunan, kendaraan, akta & penerjemah'],
+            ['Rp 36,9 Jt', 'Puncak Februari 2026', 'Tertinggi ke-2 September Rp 26,59 Jt']
+          ]
+        },
+        'beban-roadmap': {
+          from: 'proyek-legal-roadmap',
+          eyebrow: 'LEGAL & RA · EVALUASI SDM & ROADMAP',
+          title: 'Beban Kerja & Peta Jalan 2027',
+          sub: 'Pemetaan beban 4 fungsi pada 1 staf Legal & RA (komposisi ±67% / ±33%) serta rekomendasi penguatan tim tahun 2027.',
+          stats: [
+            ['1 Staf', 'Kapasitas SDM Saat Ini', 'Merangkap 4 fungsi tanpa staf admin'],
+            ['8 Isu', 'Kendala Struktural', '3/8 terpusat di kontrak & legalitas'],
+            ['Min. 1', 'Staf Tambahan (BPS 7/2026)', 'Staff Admin / Teknis Legal & RA'],
+            ['3 Fase', 'Peta Jalan 2027', '7 inisiatif strategis Q1–Q4 2027']
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const fromParam = params.get('from');
+      const back = document.getElementById('back-link');
+      const eyebrowEl = document.getElementById('hero-eyebrow');
+      const titleEl = document.getElementById('hero-title');
+      const subEl = document.getElementById('hero-sub');
+      const stripEl = document.getElementById('hero-strip');
+      const sections = Array.from(document.querySelectorAll('main > section.card'));
+      const tabs = Array.from(document.querySelectorAll('.jump-bar a'));
+
+      function showView(key, pushHash) {
+        const id = VIEWS[key] ? key : 'ra';
+        const cfg = VIEWS[id];
+
+        sections.forEach((sec) => {
+          sec.hidden = sec.id !== id;
+        });
+
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute('href') === '#' + id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-current', active ? 'page' : 'false');
+        });
+
+        eyebrowEl.textContent = cfg.eyebrow;
+        titleEl.textContent = cfg.title;
+        subEl.textContent = cfg.sub;
+        stripEl.innerHTML = cfg.stats.map(([val, lbl, sub]) =>
+          `<div class="port-box"><strong>${val}</strong><span>${lbl}</span><small>${sub}</small></div>`
+        ).join('');
+
+        if (back) {
+          const backId = (fromParam && /^proyek-legal-(q[1-5]|roadmap)$/.test(fromParam)) ? fromParam : cfg.from;
+          back.href = './index.html#' + backId;
+        }
+
+        if (pushHash) {
+          history.replaceState(null, '', '#' + id);
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = tab.getAttribute('href').replace('#', '');
+          showView(key, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        showView(window.location.hash.replace('#', ''), false);
+      });
+
+      const initial = params.get('view') || window.location.hash.replace('#', '') || 'ra';
+      showView(initial, false);
+    })();
+  </script>
+</body>
+</html>

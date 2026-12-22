@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Komposisi tenaga kerja · HR 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --teal-dark: #00354d;
+      --aqua: #6fdbe8;
+      --aqua-deep: #39b8cf;
+      --bg-tint: #eef7fb;
+      --card: #ffffff;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+      --danger: #9f2c1f;
+      --row-alt: #e8f5fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 48px;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(100%, 1380px);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .back-pill:hover {
+      transform: translateX(-2px);
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .date-badge svg {
+      color: var(--teal);
+    }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+      background:
+        radial-gradient(ellipse 55% 130% at 88% 50%, rgba(16, 132, 166, 0.55), transparent 65%),
+        linear-gradient(125deg, #00354e 0%, #004e6b 58%, #076c8b 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 36px rgba(0, 53, 78, 0.16);
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 18% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-right {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b4ecf8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner-right {
+      padding-left: clamp(20px, 3vw, 44px);
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      min-width: 210px;
+    }
+
+    .banner-right .total-label {
+      font-size: 0.92rem;
+      color: #d6f4fb;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .banner-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .banner-total svg {
+      align-self: center;
+      margin-right: 4px;
+      color: #cdeff8;
+    }
+
+    .banner-total strong {
+      font-size: clamp(2.6rem, 4.2vw, 3.8rem);
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .banner-total span {
+      font-size: 1rem;
+      color: #e4f8fd;
+    }
+
+    /* Cards base */
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border-radius: 18px;
+      padding: clamp(20px, 2.2vw, 28px);
+      border: 1px solid rgba(0, 73, 100, 0.07);
+      box-shadow: 0 10px 28px rgba(0, 56, 80, 0.06);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .card-corner-blob::after {
+      content: "";
+      position: absolute;
+      width: 155px;
+      height: 155px;
+      right: -46px;
+      bottom: -58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(111, 219, 232, 0.42), rgba(57, 184, 207, 0.2));
+      pointer-events: none;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #e6f6fb;
+      color: var(--teal);
+      flex: none;
+    }
+
+    .card-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    /* Row 1: 3 summary cards */
+    .row-top {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: 20px;
+    }
+
+    .big-stat {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 6px 0 14px;
+    }
+
+    .big-stat strong {
+      font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .big-stat span {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stat-note {
+      position: relative;
+      z-index: 1;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .inline-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      transition: gap 0.18s ease, color 0.18s ease;
+    }
+
+    .inline-link:hover {
+      gap: 10px;
+      color: var(--teal);
+    }
+
+    /* Donut card */
+    .donut-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 3vw, 44px);
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      flex: none;
+    }
+
+    .donut-wrap svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .donut-center span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .donut-center strong {
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+    }
+
+    .legend h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      border-left: 4px solid var(--teal);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .legend-item.alt {
+      border-left-color: var(--aqua);
+      margin-bottom: 0;
+    }
+
+    .legend-item.mareus {
+      border-left-color: #0b7ea5;
+    }
+
+    .legend-item.med {
+      border-left-color: #003e5c;
+    }
+
+    .entity-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .entity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e9f6fb;
+      border: 1px solid rgba(0, 73, 100, 0.1);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .entity-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Status Hubungan Kerja card */
+    .status-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .status-head-row .card-head {
+      margin-bottom: 0;
+    }
+
+    .status-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #e4f4fa;
+      color: var(--teal);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .status-box {
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid rgba(0, 73, 100, 0.08);
+      background: linear-gradient(145deg, #f5fbfd 0%, #eaf6fb 100%);
+    }
+
+    .status-box.pkwt {
+      background: linear-gradient(125deg, #003e5c 0%, #066384 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .status-box .s-name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .status-box .s-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-box.pkwt .s-desc {
+      color: #bfeaf6;
+    }
+
+    .status-box .s-val {
+      text-align: right;
+      line-height: 1.1;
+      flex: none;
+    }
+
+    .status-box .s-val strong {
+      font-size: clamp(1.9rem, 2.8vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .status-box .s-val span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .status-box.pkwt .s-val span {
+      color: #adf0ff;
+    }
+
+    .status-bar-track {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-top: 14px;
+      background: #e7f4f9;
+    }
+
+    .status-bar-pkwt {
+      width: 87.5%;
+      background: linear-gradient(90deg, #003e5c, #0b7ea5);
+    }
+
+    .status-bar-pkwtt {
+      width: 12.5%;
+      background: #5ccfe0;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .legend-item .lbl {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .legend-item .val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Row 2: 2 wider cards */
+    .row-bottom {
+      display: grid;
+      grid-template-columns: 0.92fr 1.15fr;
+      gap: 20px;
+    }
+
+    /* MagangHub bar chart card */
+    .mh-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .mini-chart-title {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .bar-chart {
+      position: relative;
+      height: 168px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 24px 16px 0;
+      background:
+        repeating-linear-gradient(to top,
+          rgba(0, 73, 100, 0.08) 0 1px,
+          transparent 1px 42px);
+      border-bottom: 1px solid rgba(0, 73, 100, 0.16);
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .bar-fill {
+      width: 56px;
+      border-radius: 10px 10px 0 0;
+      transform-origin: bottom;
+      animation: growBar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bar-fill.nov {
+      height: 77.78%;
+      background: linear-gradient(180deg, #7be1ed 0%, #58cbdc 100%);
+    }
+
+    .bar-fill.dec {
+      height: 100%;
+      background: linear-gradient(180deg, #007494 0%, #00435f 100%);
+      animation-delay: 0.12s;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 16px 0;
+      text-align: center;
+    }
+
+    .bar-labels div {
+      width: 90px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .bar-labels b {
+      display: block;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .mh-stats {
+      display: grid;
+      gap: 16px;
+      padding-left: 8px;
+    }
+
+    .mh-stat .lbl {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .mh-stat .val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .mh-stat .val small {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .mh-stat .val.danger {
+      color: var(--danger);
+    }
+
+    /* Positions table card */
+    .pos-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pos-head .card-head {
+      margin-bottom: 0;
+    }
+
+    .card-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .count-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #dff3f9;
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 24px;
+    }
+
+    .pos-col {
+      list-style: none;
+    }
+
+    .pos-col li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      border-radius: 8px;
+    }
+
+    .pos-col li:nth-child(odd) {
+      background: var(--row-alt);
+    }
+
+    .pos-col li b {
+      font-weight: 700;
+      color: var(--teal);
+      min-width: 18px;
+      text-align: right;
+    }
+
+    /* Active employees full-width breakdown table */
+    .emp-table-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 28px;
+    }
+
+    .emp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .emp-table thead th {
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0 12px 10px;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.14);
+      font-weight: 700;
+    }
+
+    .emp-table thead th.num {
+      text-align: right;
+    }
+
+    .emp-table tbody tr:nth-child(odd) {
+      background: var(--row-alt);
+    }
+
+    .emp-table tbody td {
+      padding: 10px 12px;
+      color: var(--navy);
+      vertical-align: middle;
+    }
+
+    .emp-table tbody td.idx {
+      color: var(--muted);
+      width: 34px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .emp-table tbody td.bar-cell {
+      width: 34%;
+    }
+
+    .mini-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 91, 124, 0.12);
+      overflow: hidden;
+    }
+
+    .mini-bar>i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #005b7c 0%, #58cbdc 100%);
+    }
+
+    .emp-table tbody td.num {
+      text-align: right;
+      font-weight: 700;
+      color: var(--teal);
+      white-space: nowrap;
+      width: 78px;
+    }
+
+    .emp-table tbody td.pct {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+      width: 64px;
+    }
+
+    .emp-table tbody tr:first-child td:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    .emp-table tbody tr:first-child td:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    .emp-table tbody tr:last-child td:first-child {
+      border-bottom-left-radius: 8px;
+    }
+
+    .emp-table tbody tr:last-child td:last-child {
+      border-bottom-right-radius: 8px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes growBar {
+      from {
+        transform: scaleY(0);
+      }
+
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .row-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .donut-card {
+        grid-column: 1 / -1;
+      }
+
+      .row-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .banner-right {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        padding-left: 0;
+        padding-top: 16px;
+        width: 100%;
+      }
+
+      .banner-right .total-label,
+      .banner-total {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .row-top,
+      .mh-body,
+      .pos-grid,
+      .emp-table-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .emp-table thead {
+        display: none;
+      }
+
+      .emp-table tbody td.bar-cell {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="back-pill" id="back-link" href="./index.html#proyek-hr-q1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        <span id="back-label">Kembali ke Sorotan HR</span>
+      </a>
+      <script>
+        (function () {
+          var f = new URLSearchParams(location.search).get('from');
+          if (f === 'mgmt-komposisi') {
+            document.getElementById('back-link').setAttribute('href', './index.html#mgmt-komposisi');
+            document.getElementById('back-label').textContent = 'Kembali ke Management Analytics';
+          } else if (f === 'proyek-hr-q1') {
+            document.getElementById('back-link').setAttribute('href', './index.html#proyek-hr-q1');
+          }
+        })();
+      </script>
+      <div class="date-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2v4" />
+          <path d="M16 2v4" />
+          <rect width="18" height="18" x="3" y="4" rx="2" />
+          <path d="M3 10h18" />
+        </svg>
+        Desember 2026
+      </div>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; HR 2026</div>
+        <h1>Komposisi tenaga kerja</h1>
+      </div>
+      <div class="banner-right">
+        <div class="total-label">Total tenaga kerja</div>
+        <div class="banner-total">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 21a8 8 0 0 0-16 0" />
+            <circle cx="10" cy="8" r="5" />
+            <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+          </svg>
+          <strong>56</strong>
+          <span>orang</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1 -->
+    <section class="row-top" aria-label="Ringkasan komposisi tenaga kerja">
+      <!-- Card 1 -->
+      <article class="card card-corner-blob" style="animation-delay: 0.05s;">
+        <div class="card-head">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              <rect width="20" height="14" x="2" y="6" rx="2" />
+            </svg>
+          </div>
+          <h2>Karyawan Aktif</h2>
+        </div>
+        <div class="big-stat">
+          <strong>42</strong>
+          <span>orang</span>
+        </div>
+        <p class="stat-note">Total karyawan aktif per Desember 2026</p>
+        <div class="entity-pills" aria-label="Rincian entitas karyawan aktif">
+          <span class="entity-pill"><i style="background:#003e5c"></i>40 Staff Medevis</span>
+          <span class="entity-pill"><i style="background:#0b7ea5"></i>2 Staff Mareus</span>
+        </div>
+        <a class="inline-link" href="./karyawan-baru.html">
+          Karyawan baru
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </article>
+
+      <!-- Card 2: Donut -->
+      <article class="card donut-card" style="animation-delay: 0.12s;">
+        <div class="donut-wrap" role="img"
+          aria-label="Grafik komposisi: 40 Staff Medevis (71,4%), 2 Staff Mareus (3,6%), 14 MagangHub (25%)">
+          <svg viewBox="0 0 120 120">
+            <!-- Base track = MagangHub 25% (#6fdbe8) -->
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#6fdbe8" stroke-width="18"></circle>
+            <!-- Staff Medevis: 40/56 = 71.43% -> 206.45 -->
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#003e5c" stroke-width="18"
+              stroke-dasharray="206.45 289.03" stroke-linecap="butt"></circle>
+            <!-- Staff Mareus: 2/56 = 3.57% -> 10.32 -->
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#0b7ea5" stroke-width="18"
+              stroke-dasharray="10.32 289.03" stroke-dashoffset="-206.45" stroke-linecap="butt"></circle>
+          </svg>
+          <div class="donut-center">
+            <span>Total</span>
+            <strong>56</strong>
+            <span>orang</span>
+          </div>
+        </div>
+        <div class="legend">
+          <h3>Komposisi</h3>
+          <div class="legend-item med">
+            <div class="lbl">Staff Medevis</div>
+            <div class="val">40 orang · 71,4%</div>
+          </div>
+          <div class="legend-item mareus">
+            <div class="lbl">Staff Mareus</div>
+            <div class="val">2 orang · 3,6%</div>
+          </div>
+          <div class="legend-item alt">
+            <div class="lbl">MagangHub</div>
+            <div class="val">14 orang · 25%</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card card-corner-blob" style="animation-delay: 0.18s;">
+        <div class="card-head">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+              <path d="M22 10v6" />
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+            </svg>
+          </div>
+          <h2>Program MagangHub</h2>
+        </div>
+        <div class="big-stat">
+          <strong>14</strong>
+          <span>orang</span>
+        </div>
+        <p class="stat-note">Peserta aktif per Desember 2026</p>
+      </article>
+    </section>
+
+    <!-- Status Hubungan Kerja (PKWT & PKWTT) -->
+    <section class="card" style="animation-delay: 0.21s;" aria-label="Status Hubungan Kerja">
+      <div class="status-head-row">
+        <div class="card-head">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="m9 15 2 2 4-4" />
+            </svg>
+          </div>
+          <h2>Status Hubungan Kerja</h2>
+        </div>
+        <span class="status-pill-tag">40 Staff Medevis</span>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-box pkwt">
+          <div>
+            <div class="s-name">PKWT</div>
+            <div class="s-desc">Perjanjian Kerja Waktu Tertentu</div>
+          </div>
+          <div class="s-val">
+            <strong>35</strong>
+            <span>orang · 87,5%</span>
+          </div>
+        </div>
+
+        <div class="status-box">
+          <div>
+            <div class="s-name">PKWTT</div>
+            <div class="s-desc">Perjanjian Kerja Waktu Tidak Tertentu</div>
+          </div>
+          <div class="s-val">
+            <strong>5</strong>
+            <span>orang · 12,5%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar-track" role="img" aria-label="Proporsi status hubungan kerja: PKWT 87,5% (35 orang), PKWTT 12,5% (5 orang)">
+        <div class="status-bar-pkwt"></div>
+        <div class="status-bar-pkwtt"></div>
+      </div>
+      <p class="status-note">Rincian status hubungan kerja mencakup <b>40 Staff Medevis</b> (35 PKWT + 5 PKWTT), di luar 2 Staff Mareus dan 14 peserta MagangHub.</p>
+    </section>
+
+    <!-- Row 2 -->
+    <section class="row-bottom" aria-label="Detail Program MagangHub 2026">
+      <!-- Card 4: Rekrutmen per bulan -->
+      <article class="card" style="animation-delay: 0.24s;">
+        <div class="card-head">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+              <path d="M22 10v6" />
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+            </svg>
+          </div>
+          <h2>Program MagangHub 2026</h2>
+        </div>
+
+        <div class="mh-body">
+          <div>
+            <div class="mini-chart-title">Rekrutmen per bulan</div>
+            <div class="bar-chart" aria-label="Grafik rekrutmen November 7 orang dan Desember 9 orang">
+              <div class="bar-col">
+                <div class="bar-val">7</div>
+                <div class="bar-fill nov"></div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-val">9</div>
+                <div class="bar-fill dec"></div>
+              </div>
+            </div>
+            <div class="bar-labels">
+              <div>November<b>43,75%</b></div>
+              <div>Desember<b>56,25%</b></div>
+            </div>
+          </div>
+
+          <div class="mh-stats">
+            <div class="mh-stat">
+              <div class="lbl">Peserta awal</div>
+              <div class="val">16 orang</div>
+            </div>
+            <div class="mh-stat">
+              <div class="lbl">Mengundurkan diri</div>
+              <div class="val danger">2 orang<small>(12,5%)</small></div>
+            </div>
+            <div class="mh-stat">
+              <div class="lbl">Peserta aktif</div>
+              <div class="val">14 orang<small>(87,5%)</small></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Peserta aktif per posisi -->
+      <article class="card" style="animation-delay: 0.3s;">
+        <div class="pos-head">
+          <div class="card-head">
+            <div class="icon-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M8 17v-5" />
+                <path d="M13 17V9" />
+                <path d="M18 17v-3" />
+              </svg>
+            </div>
+            <h2>Peserta MagangHub aktif per posisi</h2>
+          </div>
+          <span class="count-pill">14 orang · 13 posisi</span>
+        </div>
+
+        <div class="pos-grid">
+          <ul class="pos-col">
+            <li><span>Finance</span><b>2</b></li>
+            <li><span>Technical Support</span><b>1</b></li>
+            <li><span>Product Specialist</span><b>1</b></li>
+            <li><span>Fullstack Web Developer</span><b>1</b></li>
+            <li><span>Graphic Design</span><b>1</b></li>
+            <li><span>Engineer / Manufaktur</span><b>1</b></li>
+            <li><span>Legal &amp; HR</span><b>1</b></li>
+          </ul>
+          <ul class="pos-col">
+            <li><span>Quality Assurance &amp; Quality Control</span><b>1</b></li>
+            <li><span>Research &amp; Development</span><b>1</b></li>
+            <li><span>Purchasing</span><b>1</b></li>
+            <li><span>Sekretaris Direksi</span><b>1</b></li>
+            <li><span>Social Media &amp; Content</span><b>1</b></li>
+            <li><span>Admin Warehouse</span><b>1</b></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 3: Active MEDEVIS Employees Breakdown -->
+    <section class="card" style="animation-delay: 0.36s;" aria-label="Rincian posisi karyawan aktif MEDEVIS">
+      <div class="pos-head">
+        <div class="card-head">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h2>Rincian Posisi Karyawan Aktif MEDEVIS</h2>
+        </div>
+        <span class="count-pill">42 orang · 14 fungsi</span>
+      </div>
+
+      <div class="emp-table-wrap">
+        <table class="emp-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Divisi / Posisi</th>
+              <th>Proporsi</th>
+              <th class="num">Jumlah</th>
+              <th class="num">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="idx">1</td>
+              <td>Marketing</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:100%"></i></div>
+              </td>
+              <td class="num">10 orang</td>
+              <td class="pct">23,81%</td>
+            </tr>
+            <tr>
+              <td class="idx">2</td>
+              <td>Technical Support</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:60%"></i></div>
+              </td>
+              <td class="num">6 orang</td>
+              <td class="pct">14,29%</td>
+            </tr>
+            <tr>
+              <td class="idx">3</td>
+              <td>Finance</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:40%"></i></div>
+              </td>
+              <td class="num">4 orang</td>
+              <td class="pct">9,52%</td>
+            </tr>
+            <tr>
+              <td class="idx">4</td>
+              <td>Warehouse</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:40%"></i></div>
+              </td>
+              <td class="num">4 orang</td>
+              <td class="pct">9,52%</td>
+            </tr>
+            <tr>
+              <td class="idx">5</td>
+              <td>Product Specialist</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:30%"></i></div>
+              </td>
+              <td class="num">3 orang</td>
+              <td class="pct">7,14%</td>
+            </tr>
+            <tr>
+              <td class="idx">6</td>
+              <td>HR</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:20%"></i></div>
+              </td>
+              <td class="num">2 orang</td>
+              <td class="pct">4,76%</td>
+            </tr>
+            <tr>
+              <td class="idx">7</td>
+              <td>GA</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:10%"></i></div>
+              </td>
+              <td class="num">1 orang</td>
+              <td class="pct">2,38%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="emp-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Divisi / Posisi</th>
+              <th>Proporsi</th>
+              <th class="num">Jumlah</th>
+              <th class="num">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="idx">8</td>
+              <td>Legal</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:10%"></i></div>
+              </td>
+              <td class="num">1 orang</td>
+              <td class="pct">2,38%</td>
+            </tr>
+            <tr>
+              <td class="idx">9</td>
+              <td>Purchase</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:20%"></i></div>
+              </td>
+              <td class="num">2 orang</td>
+              <td class="pct">4,76%</td>
+            </tr>
+            <tr>
+              <td class="idx">10</td>
+              <td>Operational</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:20%"></i></div>
+              </td>
+              <td class="num">2 orang</td>
+              <td class="pct">4,76%</td>
+            </tr>
+            <tr>
+              <td class="idx">11</td>
+              <td>CS</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:20%"></i></div>
+              </td>
+              <td class="num">2 orang</td>
+              <td class="pct">4,76%</td>
+            </tr>
+            <tr>
+              <td class="idx">12</td>
+              <td>Sosial Media</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:10%"></i></div>
+              </td>
+              <td class="num">1 orang</td>
+              <td class="pct">2,38%</td>
+            </tr>
+            <tr>
+              <td class="idx">13</td>
+              <td>BOD</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:20%"></i></div>
+              </td>
+              <td class="num">2 orang</td>
+              <td class="pct">4,76%</td>
+            </tr>
+            <tr>
+              <td class="idx">14</td>
+              <td>Manufacture</td>
+              <td class="bar-cell">
+                <div class="mini-bar"><i style="width:20%"></i></div>
+              </td>
+              <td class="num">2 orang</td>
+              <td class="pct">4,76%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

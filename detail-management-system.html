@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Management System · 5 Role Dashboard · IT 2026 · MEDEVIS</title>
+  <link rel="icon" href="./assets/medevis.webp" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-400.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/poppins-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #003e5c;
+      --teal: #005b7c;
+      --blue: #0878b3;
+      --aqua: #70defa;
+      --muted: #5a7282;
+      --line: rgba(0, 73, 100, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 10%, #e1f4fb 0%, transparent 65%),
+        radial-gradient(ellipse 55% 60% at 92% 88%, #d7f0f8 0%, transparent 62%),
+        linear-gradient(155deg, #f6fbfd 0%, #eef7fb 100%);
+      padding: clamp(18px, 3vw, 32px) clamp(16px, 4vw, 48px) 52px;
+      line-height: 1.48;
+    }
+
+    .page {
+      width: min(100%, 1400px);
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 56, 80, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(0, 91, 124, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.1);
+    }
+
+    .nav-pill.back:hover { transform: translateX(-2px); }
+
+    .badge-role-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #e1f4fa;
+      border: 1px solid rgba(0, 91, 124, 0.16);
+      color: var(--teal);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Hero banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: clamp(24px, 3vw, 34px) clamp(24px, 3.4vw, 42px);
+      background:
+        radial-gradient(ellipse 60% 140% at 90% 45%, rgba(16, 146, 184, 0.42), transparent 65%),
+        linear-gradient(125deg, #002337 0%, #003b57 58%, #045b79 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 36px rgba(0, 35, 55, 0.22);
+      animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/halftone.webp') right 16% center / 42% auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .banner-left,
+    .banner-flow {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9be7fb;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: #d4f1f9;
+      max-width: 62ch;
+    }
+
+    .banner-flow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(112, 222, 250, 0.28);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #d9f6fd;
+    }
+
+    .banner-flow span {
+      color: #70defa;
+    }
+
+    /* Interactive Role Switcher */
+    .role-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(0, 56, 80, 0.05);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .role-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 11px;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.16s ease;
+    }
+
+    .role-tab:hover {
+      background: #e9f5fa;
+    }
+
+    .role-tab[aria-selected="true"] {
+      background: linear-gradient(120deg, #003e5c 0%, #076c8b 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 56, 80, 0.18);
+    }
+
+    .role-tab .num {
+      font-size: 0.72rem;
+      opacity: 0.78;
+      font-weight: 700;
+    }
+
+    /* Spotlight Featured Viewer */
+    .featured-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+      box-shadow: 0 16px 36px rgba(0, 56, 80, 0.075);
+      animation: riseIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+    }
+
+    .feat-shot {
+      position: relative;
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: #eaf5fa;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-right: 1px solid rgba(0, 73, 100, 0.08);
+    }
+
+    .feat-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+      transition: opacity 0.22s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feat-shot:hover img {
+      transform: scale(1.02);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 35, 55, 0.8);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .feat-shot:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feat-info {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .feat-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .feat-info h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      line-height: 1.18;
+    }
+
+    .feat-info > p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .feat-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: #24475a;
+      line-height: 1.42;
+    }
+
+    .dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #e1f4fa;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-top: 1px;
+    }
+
+    .feat-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #f4fafd;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .arrow-btn:hover {
+      background: #004964;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .feat-nav small {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* All 5 Roles Compact Strip */
+    .thumbs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .thumbs-head h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .thumbs-head small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .thumb-card {
+      background: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 56, 80, 0.055);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .thumb-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px rgba(0, 56, 80, 0.12);
+    }
+
+    .thumb-card.active {
+      border-color: #0878b3;
+      box-shadow: 0 14px 28px rgba(8, 120, 179, 0.2);
+    }
+
+    .thumb-img {
+      aspect-ratio: 16 / 8.2;
+      background: #eaf5fa;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+    }
+
+    .thumb-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .thumb-meta {
+      padding: 10px 12px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .thumb-meta span {
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .thumb-meta strong {
+      font-size: 0.88rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 22, 36, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-inner {
+      max-width: min(96vw, 1420px);
+      max-height: 90svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-inner img {
+      max-width: 100%;
+      max-height: 82svh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #ffffff;
+    }
+
+    .lb-cap {
+      color: #e4f8fd;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 44, 68, 0.78);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .lb-close:hover {
+      background: #0b7ea5;
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 1080px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+      .feat-shot {
+        border-right: 0;
+        border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+      }
+      .thumbs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .thumbs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .role-tabs {
+        width: 100%;
+      }
+      .role-tab {
+        padding: 8px 13px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Top bar -->
+    <div class="topbar">
+      <a class="nav-pill back" href="./pengembangan-sistem.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Pengembangan Sistem
+      </a>
+      <span class="badge-role-count">5 Role Terintegrasi</span>
+    </div>
+
+    <!-- Hero banner -->
+    <header class="banner">
+      <div class="banner-left">
+        <div class="eyebrow">MEDEVIS &nbsp;/&nbsp; IT 2026 &nbsp;·&nbsp; SISTEM 03 / 03</div>
+        <h1>MDC Performance Management System</h1>
+        <p>Satu platform manajemen target, tugas harian (SIC), dan evaluasi KPI dengan tampilan dashboard khusus untuk 5 peran organisasi.</p>
+      </div>
+      <div class="banner-flow" aria-label="Alur peran">
+        Admin <span>→</span> Direktur <span>→</span> Manajer <span>→</span> SPV <span>→</span> Staff
+      </div>
+    </header>
+
+    <!-- Role Tab Switcher -->
+    <nav class="role-tabs" role="tablist" aria-label="Pilih role dashboard">
+      <button type="button" class="role-tab" role="tab" aria-selected="true" data-idx="0"><span class="num">01</span>Admin</button>
+      <button type="button" class="role-tab" role="tab" aria-selected="false" data-idx="1"><span class="num">02</span>Direktur</button>
+      <button type="button" class="role-tab" role="tab" aria-selected="false" data-idx="2"><span class="num">03</span>Manajer</button>
+      <button type="button" class="role-tab" role="tab" aria-selected="false" data-idx="3"><span class="num">04</span>SPV</button>
+      <button type="button" class="role-tab" role="tab" aria-selected="false" data-idx="4"><span class="num">05</span>Staff</button>
+    </nav>
+
+    <!-- Featured Role Viewer -->
+    <section class="featured-card" aria-live="polite">
+      <button type="button" class="feat-shot" id="feat-shot-btn" aria-label="Perbesar tampilan dashboard">
+        <img id="feat-img" src="./assets/mgmt-admin.webp" alt="Dashboard Administrator Teknis" />
+        <span class="zoom-hint">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          Perbesar
+        </span>
+      </button>
+
+      <div class="feat-info">
+        <span class="feat-tag" id="feat-tag">Role 01 / 05 · Administrator</span>
+        <h2 id="feat-title">Dashboard Admin</h2>
+        <p id="feat-desc">Pusat konfigurasi teknis, pengelolaan data master organisasi, dan pemantauan aktivitas audit sistem secara menyeluruh.</p>
+        <ul class="feat-list" id="feat-list"></ul>
+        <div class="feat-nav">
+          <button type="button" class="arrow-btn" id="prev-role" aria-label="Role sebelumnya">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="arrow-btn" id="next-role" aria-label="Role berikutnya">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <small id="feat-hint">Gunakan tombol panah atau pilih role di bawah</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 5 Roles Overview Strip -->
+    <div class="thumbs-head">
+      <h3>Semua Tampilan Role (5 Dashboard)</h3>
+      <small>Klik kartu untuk mengganti pratinjau utama</small>
+    </div>
+
+    <section class="thumbs-grid" aria-label="Ringkasan 5 dashboard role">
+      <button type="button" class="thumb-card active" data-idx="0">
+        <div class="thumb-img"><img src="./assets/mgmt-admin.webp" alt="Admin" loading="lazy" /></div>
+        <div class="thumb-meta"><span>Role 01</span><strong>Admin</strong></div>
+      </button>
+      <button type="button" class="thumb-card" data-idx="1">
+        <div class="thumb-img"><img src="./assets/mgmt-direktur.webp" alt="Direktur" loading="lazy" /></div>
+        <div class="thumb-meta"><span>Role 02</span><strong>Direktur</strong></div>
+      </button>
+      <button type="button" class="thumb-card" data-idx="2">
+        <div class="thumb-img"><img src="./assets/mgmt-manajer.webp" alt="Manajer" loading="lazy" /></div>
+        <div class="thumb-meta"><span>Role 03</span><strong>Manajer</strong></div>
+      </button>
+      <button type="button" class="thumb-card" data-idx="3">
+        <div class="thumb-img"><img src="./assets/mgmt-spv.webp" alt="SPV" loading="lazy" /></div>
+        <div class="thumb-meta"><span>Role 04</span><strong>SPV</strong></div>
+      </button>
+      <button type="button" class="thumb-card" data-idx="4">
+        <div class="thumb-img"><img src="./assets/mgmt-staff.webp" alt="Staff" loading="lazy" /></div>
+        <div class="thumb-meta"><span>Role 05</span><strong>Staff</strong></div>
+      </button>
+    </section>
+  </main>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau dashboard role">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Tutup pratinjau">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap" class="lb-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const roles = [
+        {
+          tag: 'Role 01 / 05 · Administrator Teknis',
+          title: 'Dashboard Admin',
+          img: './assets/mgmt-admin.webp',
+          desc: 'Pusat kontrol teknis untuk mengelola akun, struktur organisasi, jadwal kerja SIC, dan jejak audit sistem.',
+          items: [
+            'Kelola struktur organisasi, master jabatan & data karyawan.',
+            'Atur pengguna, role akses, jadwal kerja SIC & notifikasi.',
+            'Pantau aktivitas Audit Log real-time (verifikasi & koreksi).'
+          ]
+        },
+        {
+          tag: 'Role 02 / 05 · Direksi',
+          title: 'Dashboard Direktur',
+          img: './assets/mgmt-direktur.webp',
+          desc: 'Ringkasan eksekutif untuk memantau ketercapaian target perusahaan, tren realisasi, dan performa lintas divisi.',
+          items: [
+            'Grafik tren realisasi kumulatif vs target bulanan.',
+            'Ringkasan rata-rata KPI tiap divisi (6 divisi aktif).',
+            'Pantau kendala strategis yang dilaporkan oleh manajer.'
+          ]
+        },
+        {
+          tag: 'Role 03 / 05 · Manajer Divisi',
+          title: 'Dashboard Manajer',
+          img: './assets/mgmt-manajer.webp',
+          desc: 'Menghubungkan arahan direksi dengan eksekusi divisi melalui pemantauan KPI, tugas SPV, dan kepatuhan SIC.',
+          items: [
+            'Pantau capaian target perusahaan & KPI per divisi.',
+            'Monitor progres tugas SPV aktif dan kepatuhan SIC tim.',
+            'Rekap performa divisi serta eskalasi kendala ke direktur.'
+          ]
+        },
+        {
+          tag: 'Role 04 / 05 · Supervisor (SPV)',
+          title: 'Dashboard SPV',
+          img: './assets/mgmt-spv.webp',
+          desc: 'Pusat monitoring harian supervisor untuk mengarahkan tim staf, memvalidasi laporan SIC, dan merespon kendala.',
+          items: [
+            'Susun & pantau ringkasan KPI per anggota staf.',
+            'Validasi laporan SIC harian (interval 2 jam) & tugas tim.',
+            'Kelola jalur pelaporan dan tindak lanjuti kendala staf.'
+          ]
+        },
+        {
+          tag: 'Role 05 / 05 · Staf Operasional',
+          title: 'Dashboard Staff',
+          img: './assets/mgmt-staff.webp',
+          desc: 'Ruang kerja harian staf untuk mencatat progres per 2 jam, melihat target KPI pribadi, dan melaporkan hambatan.',
+          items: [
+            'Isi laporan SIC harian per interval 2 jam.',
+            'Pantau target & realisasi KPI pribadi serta tugas aktif.',
+            'Lihat rekap kerja harian/bulanan & lapor kendala ke SPV.'
+          ]
+        }
+      ];
+
+      let current = 0;
+      const featImg = document.getElementById('feat-img');
+      const featTag = document.getElementById('feat-tag');
+      const featTitle = document.getElementById('feat-title');
+      const featDesc = document.getElementById('feat-desc');
+      const featList = document.getElementById('feat-list');
+      const tabs = Array.from(document.querySelectorAll('.role-tab'));
+      const thumbs = Array.from(document.querySelectorAll('.thumb-card'));
+
+      const checkSvg = '<span class="dot" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
+
+      function renderRole(idx) {
+        current = (idx + roles.length) % roles.length;
+        const r = roles[current];
+        featImg.style.opacity = '0.35';
+        setTimeout(() => {
+          featImg.src = r.img;
+          featImg.alt = r.title;
+          featImg.style.opacity = '1';
+        }, 90);
+        featTag.textContent = r.tag;
+        featTitle.textContent = r.title;
+        featDesc.textContent = r.desc;
+        featList.innerHTML = r.items.map((txt) => `<li>${checkSvg}<span>${txt}</span></li>`).join('');
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === current)));
+        thumbs.forEach((c, i) => c.classList.toggle('active', i === current));
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => renderRole(Number(t.dataset.idx))));
+      thumbs.forEach((c) => c.addEventListener('click', () => renderRole(Number(c.dataset.idx))));
+      document.getElementById('prev-role').addEventListener('click', () => renderRole(current - 1));
+      document.getElementById('next-role').addEventListener('click', () => renderRole(current + 1));
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbClose = document.getElementById('lb-close');
+
+      function closeLb() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      document.getElementById('feat-shot-btn').addEventListener('click', () => {
+        const r = roles[current];
+        lbImg.src = r.img;
+        lbImg.alt = r.title;
+        lbCap.textContent = `${r.title} — ${r.tag}`;
+        lb.classList.add('open');
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('open')) {
+          if (e.key === 'Escape') closeLb();
+        } else {
+          if (e.key === 'ArrowRight') renderRole(current + 1);
+          if (e.key === 'ArrowLeft') renderRole(current - 1);
+        }
+      });
+
+      renderRole(0);
+    })();
+  </script>
+</body>
+</html>
