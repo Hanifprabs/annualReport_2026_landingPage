@@ -2353,3 +2353,178 @@ body.hero-enter .cover .cover-caption,
 body.hero-enter .cover .next-scene {
   will-change: translate, opacity;
 }
+
+/* ==========================================================================
+   Universal Responsive Polish (All Laptops: 1280x720..1920x1080, Tablets & Mobile)
+   ========================================================================== */
+
+/* Compact / short-height laptops (e.g. 1366x768, 1280x720, Windows 125%-150% scaling) */
+@media (max-height: 780px) and (min-width: 721px) {
+  #organisasi.org-section {
+    padding: 58px 0 32px !important;
+  }
+  #organisasi .org-wrap {
+    top: 62px !important;
+    gap: 10px !important;
+  }
+  #organisasi .org-canvas {
+    gap: 10px !important;
+  }
+  #organisasi .org-staff-card {
+    padding: 7px 9px !important;
+  }
+  #organisasi .org-staff-card li {
+    font-size: 0.64rem !important;
+    line-height: 1.2 !important;
+  }
+  #our-team .team-stage {
+    height: clamp(330px, 47vh, 405px) !important;
+  }
+  #our-team .team-card {
+    width: clamp(188px, 21vw, 240px) !important;
+    height: clamp(290px, 40vh, 360px) !important;
+  }
+  #management-analytics .wrap {
+    top: 72px !important;
+  }
+  #management-analytics .section-head {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  #management-analytics .mgmt-grid {
+    height: clamp(360px, 53svh, 435px) !important;
+  }
+  #management-analytics .mgmt-card {
+    padding: 16px 26px 14px !important;
+    gap: 10px !important;
+  }
+  #management-analytics .mgmt-chart-box {
+    min-height: 165px !important;
+  }
+  #management-analytics .mgmt-svg {
+    max-height: 205px !important;
+  }
+  #management-analytics .mgmt-donut {
+    width: 156px !important;
+    height: 156px !important;
+  }
+  #management-analytics .mgmt-donut svg {
+    width: 156px !important;
+    height: 156px !important;
+  }
+}
+
+/* Medium laptops & tablets (<= 1160px) */
+@media (max-width: 1160px) {
+  #organisasi.org-section {
+    margin-top: 0 !important;
+    padding: 56px 0 !important;
+  }
+  #organisasi::after {
+    display: none !important;
+  }
+  #organisasi .org-wrap {
+    position: static !important;
+  }
+  header nav a {
+    padding: 6px 10px !important;
+    font-size: 0.84rem !important;
+  }
+}
+
+/* Mobile & small screens (<= 720px) */
+@media (max-width: 720px) {
+  html,
+  body {
+    overflow-x: clip !important;
+  }
+  #management-analytics .mgmt-nav {
+    border-radius: 14px !important;
+    padding: 6px !important;
+    gap: 4px !important;
+  }
+  #management-analytics .mgmt-nav-btn {
+    font-size: 0.7rem !important;
+    padding: 4px 8px !important;
+  }
+  #management-analytics .mgmt-bar-row {
+    grid-template-columns: 54px 1fr 64px !important;
+    gap: 10px !important;
+    font-size: 0.88rem !important;
+  }
+  #management-analytics .mgmt-bar-row.is-wide {
+    grid-template-columns: 90px 1fr 82px !important;
+    gap: 10px !important;
+    font-size: 0.8rem !important;
+  }
+  #management-analytics .mgmt-foot-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+}
+
+/* Phones (<= 660px): ensure #ikhtisar 2x4 grid & #our-team never clip or trap scroll */
+@media (max-width: 660px) {
+  #beranda.opening.animated::after {
+    height: 0 !important;
+    display: none !important;
+  }
+  #beranda.opening.animated #ikhtisar {
+    position: relative !important;
+    top: auto !important;
+    min-height: auto !important;
+    padding: 56px 0 48px !important;
+  }
+  #beranda.opening.animated #ikhtisar::before,
+  #beranda.opening.animated #ikhtisar::after {
+    content: "" !important;
+  }
+  #ikhtisar .wrap,
+  #ikhtisar .section-head,
+  #ikhtisar .playing-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  #ikhtisar .playing-card,
+  #ikhtisar .playing-card:nth-child(5),
+  #ikhtisar .playing-card:last-child {
+    height: 184px !important;
+  }
+  #ikhtisar .playing-card .card-face {
+    padding: 12px 12px !important;
+  }
+  #ikhtisar .playing-card .card-label {
+    font-size: 0.74rem !important;
+    margin-bottom: 8px !important;
+  }
+  #ikhtisar .playing-card .card-face strong {
+    font-size: 1.52rem !important;
+  }
+  #ikhtisar .playing-card .card-unit {
+    font-size: 0.72rem !important;
+  }
+  #ikhtisar .playing-card .card-note {
+    font-size: 0.67rem !important;
+    margin-top: 4px !important;
+  }
+  #ikhtisar .playing-card .card-face b {
+    font-size: 0.62rem !important;
+    padding: 2px 7px !important;
+  }
+  #our-team .team-stage {
+    height: 350px !important;
+  }
+  #our-team .team-card {
+    width: clamp(190px, 58vw, 230px) !important;
+    height: 310px !important;
+  }
+  #our-team .team-dots {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    border-radius: 16px !important;
+    max-width: 92vw !important;
+  }
+}
