@@ -543,6 +543,97 @@
         padding: 8px 13px;
         font-size: 0.82rem;
       }
+      .sic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SIC Harian 2-column showcase */
+    .sic-section {
+      display: grid;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .sic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .sic-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 56, 80, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .sic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(0, 56, 80, 0.11);
+    }
+
+    .sic-shot {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 8.8;
+      background: #eaf5fa;
+      border: 0;
+      border-bottom: 1px solid rgba(0, 73, 100, 0.08);
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .sic-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .sic-shot:hover img {
+      transform: scale(1.025);
+    }
+
+    .sic-shot:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sic-body {
+      padding: 18px 22px 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .sic-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .sic-body h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .sic-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -639,6 +730,46 @@
         <div class="thumb-img"><img src="./assets/mgmt-staff.webp" alt="Staff" loading="lazy" /></div>
         <div class="thumb-meta"><span>Role 05</span><strong>Staff</strong></div>
       </button>
+    </section>
+
+    <!-- Alur Kerja SIC Harian (Tugas dari Atasan & Tempat Ceklis SIC) -->
+    <section class="sic-section" aria-label="Alur kerja Short Interval Control (SIC) Harian">
+      <div class="thumbs-head">
+        <h3>Alur Kerja SIC Harian (Short Interval Control)</h3>
+        <small>Klik gambar untuk memperbesar tampilan</small>
+      </div>
+
+      <div class="sic-grid">
+        <article class="sic-card">
+          <button type="button" class="sic-shot" data-full="./assets/mgmt-sic-tugas.webp" data-caption="Tugas SIC Harian dari Atasan — Penetapan daftar rutinitas &amp; target bulanan">
+            <img src="./assets/mgmt-sic-tugas.webp" alt="Tampilan Tugas SIC Harian dari Atasan" loading="lazy" />
+            <span class="zoom-hint">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              Perbesar
+            </span>
+          </button>
+          <div class="sic-body">
+            <span class="sic-tag">Fitur SIC 01 / 02 · Penugasan Atasan</span>
+            <h4>Tugas SIC Harian dari Atasan</h4>
+            <p>Menampilkan daftar pekerjaan rutin bulanan beserta target dari atasan (mis. target kunjungan/follow up prospek klien) yang menjadi acuan staf untuk diceklis setiap hari melalui pintasan <b>Isi SIC Harian (2 Jam)</b>.</p>
+          </div>
+        </article>
+
+        <article class="sic-card">
+          <button type="button" class="sic-shot" data-full="./assets/mgmt-sic-ceklis.webp" data-caption="Short Interval Control (SIC Harian) — Tempat ceklis tugas rutinan per slot 2 jam">
+            <img src="./assets/mgmt-sic-ceklis.webp" alt="Tampilan Short Interval Control (SIC Harian) per 2 jam" loading="lazy" />
+            <span class="zoom-hint">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              Perbesar
+            </span>
+          </button>
+          <div class="sic-body">
+            <span class="sic-tag">Fitur SIC 02 / 02 · Pelaporan 2 Jam</span>
+            <h4>Tempat Ceklis SIC Harian (2 Jam)</h4>
+            <p>Ruang pelaporan kerja reguler (08:00–17:00 WIB) yang terbagi ke dalam 4 slot waktu per 2 jam. Staf cukup mencentang <i>Checklist Tugas Rutinan</i> atau menambah aktivitas tambahan lalu mengirim laporan SIC.</p>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -763,6 +894,15 @@
         lbImg.alt = r.title;
         lbCap.textContent = `${r.title} — ${r.tag}`;
         lb.classList.add('open');
+      });
+
+      document.querySelectorAll('.sic-shot[data-full]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.getAttribute('data-full');
+          lbImg.alt = btn.getAttribute('data-caption') || '';
+          lbCap.textContent = btn.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+        });
       });
 
       lbClose.addEventListener('click', closeLb);

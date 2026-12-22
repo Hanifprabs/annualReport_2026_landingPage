@@ -399,7 +399,7 @@
     radial-gradient(ellipse 65% 55% at 12% 8%, #dff3fa 0%, transparent 62%),
     radial-gradient(ellipse 60% 55% at 88% 92%, #d5eef8 0%, transparent 62%),
     linear-gradient(175deg, #f7fcfe 0%, #eaf5fa 100%);
-  padding: clamp(68px, 8.2svh, 90px) 0 clamp(36px, 5svh, 56px);
+  padding: clamp(88px, 10.5svh, 114px) 0 clamp(36px, 5svh, 56px);
   overflow: visible;
   scroll-margin-top: var(--head, 72px);
 }
@@ -413,7 +413,7 @@
 
 #organisasi .org-wrap {
   position: sticky;
-  top: clamp(68px, 8.2svh, 88px);
+  top: clamp(88px, 10.5svh, 114px);
   width: min(94vw, 1400px);
   margin-inline: auto;
   display: grid;
@@ -488,7 +488,7 @@
 #organisasi .org-canvas {
   position: relative;
   display: grid;
-  gap: clamp(14px, 2.2svh, 22px);
+  gap: clamp(20px, 2.8svh, 28px);
 }
 
 #organisasi .org-wires {
@@ -720,18 +720,16 @@
   background: #0878b3;
 }
 
-/* Tier reveal tied to scroll */
+/* Tier reveal tied to scroll (opacity only — keeps SVG wire coordinates 100% exact) */
 #organisasi .org-tier,
 #organisasi .org-branches {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #organisasi .org-tier.is-lit,
 #organisasi .org-branches.is-lit {
   opacity: 1;
-  transform: translateY(0);
 }
 
 @media (max-width: 1160px) {
@@ -2361,14 +2359,14 @@ body.hero-enter .cover .next-scene {
 /* Compact / short-height laptops (e.g. 1366x768, 1280x720, Windows 125%-150% scaling) */
 @media (max-height: 780px) and (min-width: 721px) {
   #organisasi.org-section {
-    padding: 58px 0 32px !important;
+    padding: 78px 0 32px !important;
   }
   #organisasi .org-wrap {
-    top: 62px !important;
+    top: 78px !important;
     gap: 10px !important;
   }
   #organisasi .org-canvas {
-    gap: 10px !important;
+    gap: 18px !important;
   }
   #organisasi .org-staff-card {
     padding: 7px 9px !important;
@@ -2527,4 +2525,141 @@ body.hero-enter .cover .next-scene {
     border-radius: 16px !important;
     max-width: 92vw !important;
   }
+}
+
+/* ==========================================================================
+   Division Chapters (HR, GA, Legal, IT): Remove side photos -> Centered Header
+   ========================================================================== */
+#proyek .project-chapter .chapter-grid,
+#proyek .project-chapter.chapter-legal .chapter-grid {
+  display: block !important;
+  max-width: 920px !important;
+  margin-inline: auto !important;
+}
+
+#proyek .project-chapter .project-still,
+#proyek .project-chapter.chapter-legal .project-still {
+  position: sticky !important;
+  top: clamp(66px, 7.8svh, 84px) !important;
+  z-index: 8 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  width: 100% !important;
+  margin: 0 auto clamp(24px, 3.8svh, 38px) !important;
+  padding: 12px 16px 16px !important;
+  background: rgba(244, 248, 251, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(0, 73, 100, 0.12) !important;
+  border-radius: 0 0 18px 18px !important;
+}
+
+#proyek .project-chapter.chapter-legal .project-still {
+  background: rgba(214, 240, 250, 0.94) !important;
+}
+
+#proyek .project-chapter.chapter-it .project-still {
+  background: rgba(0, 44, 68, 0.94) !important;
+  border-bottom-color: rgba(112, 222, 250, 0.18) !important;
+}
+
+#proyek .project-chapter .project-still::before,
+#proyek .project-chapter .story-crop::after,
+#proyek .project-chapter .story-crop > img,
+#proyek .project-chapter .story-crop > .illustration-label {
+  display: none !important;
+}
+
+#proyek .project-chapter .story-crop {
+  position: static !important;
+  height: auto !important;
+  width: 100% !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+#proyek .project-chapter .still-copy {
+  position: static !important;
+  inset: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 6px !important;
+}
+
+#proyek .project-chapter .still-copy h3 {
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.03em !important;
+  color: #003e5c !important;
+  margin: 0 !important;
+}
+
+#proyek .project-chapter .still-copy p {
+  font-size: clamp(0.88rem, 1.15vw, 1.05rem) !important;
+  font-weight: 600 !important;
+  color: #0878b3 !important;
+  margin: 0 !important;
+}
+
+#proyek .project-chapter.chapter-it .still-copy h3 {
+  color: #ffffff !important;
+}
+
+#proyek .project-chapter.chapter-it .still-copy p {
+  color: #70defa !important;
+}
+
+#proyek .project-chapter .quarter-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+
+#proyek .project-chapter .quarter-list a {
+  flex: none !important;
+  padding: 5px 13px !important;
+  border-radius: 999px !important;
+  background: rgba(0, 73, 100, 0.08) !important;
+  border: 1px solid rgba(0, 73, 100, 0.14) !important;
+  color: #003e5c !important;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+#proyek .project-chapter .quarter-list a i {
+  display: none !important;
+}
+
+#proyek .project-chapter .quarter-list a:hover,
+#proyek .project-chapter .quarter-list a[aria-current] {
+  background: #004964 !important;
+  border-color: #004964 !important;
+  color: #ffffff !important;
+}
+
+#proyek .project-chapter.chapter-it .quarter-list a {
+  background: rgba(112, 222, 250, 0.12) !important;
+  border-color: rgba(112, 222, 250, 0.28) !important;
+  color: #cdeaf4 !important;
+}
+
+#proyek .project-chapter.chapter-it .quarter-list a:hover,
+#proyek .project-chapter.chapter-it .quarter-list a[aria-current] {
+  background: #70defa !important;
+  border-color: #70defa !important;
+  color: #002c44 !important;
+}
+
+#proyek .project-chapter .step-list {
+  max-width: 720px !important;
+  margin-inline: auto !important;
 }

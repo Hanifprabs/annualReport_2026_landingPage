@@ -628,9 +628,14 @@
 
       const draw = document.createElementNS(ns, 'path');
       draw.setAttribute('d', d);
-      draw.setAttribute('pathLength', '100');
-      draw.setAttribute('stroke-dasharray', '100');
-      draw.setAttribute('stroke-dashoffset', '100');
+      if (dashed) {
+        draw.setAttribute('stroke-dasharray', '7 5');
+        draw.style.opacity = '0';
+      } else {
+        draw.setAttribute('pathLength', '100');
+        draw.setAttribute('stroke-dasharray', '100');
+        draw.setAttribute('stroke-dashoffset', '100');
+      }
       draw.setAttribute('class', dashed ? 'org-wire-draw is-dashed' : 'org-wire-draw');
 
       const flow = document.createElementNS(ns, 'path');
@@ -640,7 +645,7 @@
       orgWires.appendChild(bg);
       orgWires.appendChild(draw);
       orgWires.appendChild(flow);
-      wireSpecs.push({ draw, flow, startPct, endPct });
+      wireSpecs.push({ draw, flow, startPct, endPct, dashed: !!dashed });
     }
 
     function buildOrgWires() {
@@ -663,12 +668,16 @@
       // 3. Direktur Utama -> Manajer Operasional
       addWire(`M ${dir.cx} ${dir.bottom} L ${man.cx} ${man.top}`, 0.24, 0.48, false);
 
-      // 4. Manajer Operasional -> 6 SPV cards via horizontal bus
+      // 4a. SPV Marketing branches from the stem BETWEEN Direktur Utama & Manajer Operasional
       const spvs = [0, 1, 2, 3, 4, 5].map((i) => centerOf(document.getElementById(`org-spv-${i}`), root));
-      const busY = man.bottom + (spvs[0].top - man.bottom) * 0.5;
+      const dirManMidY = dir.bottom + (man.top - dir.bottom) * 0.5;
+      addWire(`M ${dir.cx} ${dirManMidY} L ${spvs[0].cx} ${dirManMidY} L ${spvs[0].cx} ${spvs[0].top}`, 0.36, 0.68, false);
+
+      // 4b. Manajer Operasional -> remaining 5 SPV cards (Finance..Manufaktur) via horizontal bus
+      const busY = man.bottom + (spvs[1].top - man.bottom) * 0.5;
       addWire(`M ${man.cx} ${man.bottom} L ${man.cx} ${busY}`, 0.42, 0.56, false);
 
-      spvs.forEach((spv) => {
+      spvs.slice(1).forEach((spv) => {
         const dist = Math.abs(spv.cx - man.cx);
         const start = 0.48 + (dist / root.width) * 0.14;
         const end = Math.min(0.84, start + 0.24);
@@ -708,10 +717,15 @@
       });
 
       const flowShift = -(window.scrollY * 0.18);
-      wireSpecs.forEach(({ draw, flow, startPct, endPct }) => {
+      wireSpecs.forEach(({ draw, flow, startPct, endPct, dashed }) => {
         const local = Math.max(0, Math.min(1, (p - startPct) / Math.max(0.01, endPct - startPct)));
-        draw.style.strokeDashoffset = (100 * (1 - local)).toFixed(2);
-        flow.style.opacity = local > 0.1 ? (0.85 * local).toFixed(2) : '0';
+        if (dashed) {
+          draw.style.opacity = local.toFixed(2);
+          draw.style.strokeDashoffset = (flowShift * 0.4).toFixed(1);
+        } else {
+          draw.style.strokeDashoffset = (100 * (1 - local)).toFixed(2);
+        }
+        flow.style.opacity = !dashed && local > 0.1 ? (0.85 * local).toFixed(2) : '0';
         flow.style.strokeDashoffset = flowShift.toFixed(1);
       });
     }
@@ -754,6 +768,18 @@
 
     buildOrgWires();
     updateOrgScroll();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        buildOrgWires();
+        updateOrgScroll();
+      });
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => {
+        buildOrgWires();
+        updateOrgScroll();
+      }).observe(orgCanvas);
+    }
     window.addEventListener('scroll', reqOrg, { passive: true });
     window.addEventListener('resize', () => {
       buildOrgWires();
