@@ -2530,10 +2530,37 @@ body.hero-enter .cover .next-scene {
 /* ==========================================================================
    Division Chapters (HR, GA, Legal, IT): Remove side photos -> Centered Header
    ========================================================================== */
+#proyek .project-chapter {
+  position: relative;
+  overflow-x: clip !important;
+}
+
+#proyek .project-chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(112, 222, 250, 0.2) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 10% 82%, rgba(8, 120, 179, 0.1) 0%, transparent 62%),
+    url('./assets/halftone.webp') right 6% top 14% / 44% auto no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#proyek .project-chapter.chapter-it::before {
+  background:
+    radial-gradient(ellipse 60% 50% at 88% 22%, rgba(112, 222, 250, 0.16) 0%, transparent 64%),
+    url('./assets/halftone.webp') right 6% top 16% / 44% auto no-repeat;
+  opacity: 0.18;
+}
+
 #proyek .project-chapter .chapter-grid,
 #proyek .project-chapter.chapter-legal .chapter-grid {
+  position: relative !important;
+  z-index: 1 !important;
   display: block !important;
-  max-width: 920px !important;
+  max-width: 960px !important;
   margin-inline: auto !important;
 }
 
@@ -2660,6 +2687,126 @@ body.hero-enter .cover .next-scene {
 }
 
 #proyek .project-chapter .step-list {
-  max-width: 720px !important;
+  max-width: 900px !important;
   margin-inline: auto !important;
+  counter-reset: stepNum;
+}
+
+#proyek .project-chapter .project-step {
+  counter-increment: stepNum;
+  padding-bottom: clamp(20px, 3svh, 30px) !important;
+}
+
+#proyek .project-chapter .step-body {
+  position: relative !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  column-gap: clamp(20px, 3.2vw, 44px) !important;
+  row-gap: 4px !important;
+  align-items: center !important;
+  padding: clamp(20px, 2.5vw, 28px) clamp(22px, 3vw, 34px) !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(0, 73, 100, 0.11) !important;
+  box-shadow: 0 14px 34px rgba(0, 56, 80, 0.065) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+}
+
+#proyek .project-chapter .step-body:hover {
+  transform: translateY(-2px);
+  border-color: rgba(8, 120, 179, 0.32) !important;
+  box-shadow: 0 20px 44px rgba(0, 56, 80, 0.11) !important;
+}
+
+#proyek .project-chapter .step-body::before {
+  content: counter(stepNum, decimal-leading-zero);
+  position: absolute;
+  right: 18px;
+  top: -10px;
+  font-size: clamp(4.2rem, 6.8vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: rgba(8, 120, 179, 0.055);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#proyek .project-chapter .step-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+#proyek .project-chapter .step-period {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#proyek .project-chapter .step-body > h4 {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 2px !important;
+}
+
+#proyek .project-chapter .step-body > p {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 48ch !important;
+}
+
+#proyek .project-chapter .project-result {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  align-self: end;
+  justify-content: flex-end;
+  text-align: right;
+  margin: 0 !important;
+}
+
+#proyek .project-chapter .project-toggle {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  align-self: start;
+  margin-top: 6px !important;
+}
+
+#proyek .project-chapter .project-extra,
+#proyek .project-chapter .hr-kpi-card {
+  grid-column: 1 / -1;
+  margin-top: 14px !important;
+}
+
+/* Dark-glass cards for IT chapter */
+#proyek .project-chapter.chapter-it .step-body {
+  background: rgba(0, 56, 84, 0.62) !important;
+  border-color: rgba(112, 222, 250, 0.22) !important;
+  box-shadow: 0 18px 40px rgba(0, 14, 28, 0.34) !important;
+}
+
+#proyek .project-chapter.chapter-it .step-body:hover {
+  border-color: rgba(112, 222, 250, 0.52) !important;
+  box-shadow: 0 22px 48px rgba(0, 14, 28, 0.48) !important;
+}
+
+#proyek .project-chapter.chapter-it .step-body::before {
+  color: rgba(112, 222, 250, 0.075);
+}
+
+@media (max-width: 720px) {
+  #proyek .project-chapter .step-body {
+    display: block !important;
+    padding: 18px 18px !important;
+  }
+  #proyek .project-chapter .project-result {
+    justify-content: flex-start;
+    text-align: left;
+    margin-top: 12px !important;
+  }
+  #proyek .project-chapter .project-toggle {
+    margin-top: 12px !important;
+  }
 }
