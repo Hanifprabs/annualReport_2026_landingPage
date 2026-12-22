@@ -1005,8 +1005,8 @@ header nav a[href="#analitik"] {
 
 #management-analytics .wrap {
   position: sticky !important;
-  top: clamp(68px, 8svh, 88px) !important;
-  width: min(94vw, 1140px) !important;
+  top: clamp(86px, 10.5svh, 112px) !important;
+  width: min(94vw, 1220px) !important;
   margin-inline: auto !important;
   z-index: 2 !important;
 }
@@ -1019,8 +1019,65 @@ header nav a[href="#analitik"] {
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
-  gap: 8px !important;
-  margin-bottom: clamp(24px, 3.4svh, 40px) !important;
+  gap: 12px !important;
+  margin-bottom: clamp(16px, 2.2svh, 26px) !important;
+}
+
+#management-analytics .mgmt-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(0, 73, 100, 0.11) !important;
+  box-shadow: 0 8px 22px rgba(0, 56, 80, 0.06) !important;
+  backdrop-filter: blur(8px) !important;
+  max-width: 100% !important;
+}
+
+#management-analytics .mgmt-nav-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #365e74 !important;
+  font-family: inherit !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+#management-analytics .mgmt-nav-btn span {
+  font-weight: 700 !important;
+  opacity: 0.75;
+}
+
+#management-analytics .mgmt-nav-btn:hover {
+  background: rgba(8, 120, 179, 0.1) !important;
+  color: #003e5c !important;
+}
+
+#management-analytics .mgmt-nav-btn.is-active {
+  background: linear-gradient(135deg, #003e5c 0%, #0878b3 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(8, 120, 179, 0.28) !important;
+}
+
+#management-analytics .mgmt-nav-btn.is-active span {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  #management-analytics .mgmt-nav {
+    border-radius: 16px !important;
+  }
 }
 
 #management-analytics .section-heading {
@@ -1406,9 +1463,9 @@ header nav a[href="#analitik"] {
 #management-analytics .mgmt-grid {
   position: relative !important;
   display: block !important;
-  max-width: 1060px !important;
+  max-width: 1180px !important;
   width: 100% !important;
-  height: clamp(440px, 57svh, 515px) !important;
+  height: clamp(440px, 58svh, 535px) !important;
   margin-inline: auto !important;
 }
 

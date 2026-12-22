@@ -981,6 +981,7 @@
     const mgmtHead = mgmtSection.querySelector('.section-head');
     const mgmtHeading = mgmtSection.querySelector('#mgmt-heading');
     const mgmtMoreLink = mgmtSection.querySelector('.mgmt-more-link');
+    const mgmtNavBtns = Array.from(mgmtSection.querySelectorAll('.mgmt-nav-btn'));
     const mgmtSteps = Array.from(mgmtSection.querySelectorAll('.mgmt-step'));
 
     // Split heading text into individual character spans for scroll letter-by-letter reveal
@@ -1168,7 +1169,41 @@
 
         item.card.classList.toggle('chart-done', chartRaw >= 0.96);
       });
+
+      // Highlight active card pill in .mgmt-nav
+      if (mgmtNavBtns.length) {
+        let activeIdx = 0;
+        if (isMobile) {
+          let bestDist = Infinity;
+          stepData.forEach((item, idx) => {
+            const d = Math.abs(item.step.getBoundingClientRect().top - vh * 0.28);
+            if (d < bestDist) { bestDist = d; activeIdx = idx; }
+          });
+        } else {
+          activeIdx = Math.min(n - 1, Math.max(0, Math.floor(globalP * n)));
+        }
+        mgmtNavBtns.forEach((btn, idx) => {
+          btn.classList.toggle('is-active', idx === activeIdx);
+          btn.setAttribute('aria-current', idx === activeIdx ? 'true' : 'false');
+        });
+      }
     }
+
+    // Clickable pills jump directly to chosen card
+    mgmtNavBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-mgmt-go') || '0', 10);
+        if (window.innerWidth <= 720) {
+          const targetStep = stepData[idx]?.step;
+          if (targetStep) targetStep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const runway = getDeckRunway();
+        const n = stepData.length || 1;
+        const targetPct = (idx + 0.88) / n;
+        window.scrollTo({ top: mgmtSection.offsetTop + runway * targetPct, behavior: 'smooth' });
+      });
+    });
 
     // If arriving directly at #mgmt-* from a detail page, scroll to that card's completed stack position
     const initHash = window.location.hash.replace('#', '');
