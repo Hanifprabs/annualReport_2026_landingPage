@@ -102,9 +102,9 @@
   will-change: transform, opacity;
 }
 
-/* Trim extra dead scroll after all 8 Executive Summary cards finish dealing */
+/* Give #ikhtisar plenty of hold time after all 8 cards finish dealing before curtain lifts */
 #beranda.opening.animated::after {
-  height: 85svh !important;
+  height: 145svh !important;
 }
 
 /* Balanced 8-card Executive Summary grid (4 cards x 2 rows) — Editorial Grainy Aurora Cards */
@@ -364,6 +364,23 @@
   #ikhtisar .playing-card:last-child {
     grid-column: auto !important;
     height: 214px !important;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 661px) {
+  #ikhtisar .section-head {
+    margin-bottom: 14px !important;
+  }
+  #ikhtisar .playing-card,
+  #ikhtisar .playing-card:nth-child(5),
+  #ikhtisar .playing-card:last-child {
+    height: clamp(168px, 23.5svh, 204px) !important;
+  }
+  #ikhtisar .playing-card .card-face {
+    padding: 13px 15px !important;
+  }
+  #ikhtisar .playing-card .card-face strong {
+    font-size: clamp(1.7rem, 2.35vw, 2.35rem) !important;
   }
 }
 
